@@ -1,0 +1,98 @@
+{
+  "summary": {
+    "appliedTime": 0,
+    "timestamp": "1763987510",
+    "transactionType": "url",
+    "transactionId": "ad194613-be45-4ba0-a78f-5a2716f7d478",
+    "securedBy": {
+      "networks": [],
+      "value": null
+    },
+    "hashPower": {
+      "combined": {
+        "value": null,
+        "units": ""
+      },
+      "networks": []
+    },
+    "verifications": [
+      {
+        "L1": 1
+      },
+      {
+        "L2": 0
+      },
+      {
+        "L3": 0
+      },
+      {
+        "L4": 0
+      },
+      {
+        "L5": 0
+      }
+    ]
+  },
+  "transaction": {
+    "dcrn": "Transaction::L1::FullTransaction",
+    "proof": {
+      "full": "s2BFIfcTKzNfVH210Avhkj/FMJFwjrVOZDnWYj1Fujo=",
+      "stripped": "MEQCIH2xfENjMZ4s8Fgi0/3sVqH7PS4+tBK0752RBA5a0B04AiBhZRDmA2YKiltvdInU2wWNVyKt7MZK43R2C4t1tG7nUw=="
+    },
+    "header": {
+      "tag": "",
+      "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+      "txn_id": "ad194613-be45-4ba0-a78f-5a2716f7d478",
+      "invoker": "",
+      "block_id": "66349859",
+      "txn_type": "url",
+      "timestamp": "1763987510"
+    },
+    "version": "2",
+    "payload": {
+      "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/ControlBus.html",
+      "page": "\nMessaging PatternsHOME PATTERNS RAMBLINGS ARTICLES TALKS DOWNLOAD BOOKS CONTACTMessaging PatternsTable of ContentsPrefaceIntroductionSolving Integration Problems using PatternsIntegration StylesFile TransferShared DatabaseRemote Procedure InvocationMessagingMessaging SystemsMessage ChannelMessagePipes and FiltersMessage RouterMessage TranslatorMessage EndpointMessaging ChannelsPoint-to-Point ChannelPublish-Subscribe ChannelDatatype ChannelInvalid Message ChannelDead Letter ChannelGuaranteed DeliveryChannel AdapterMessaging BridgeMessage BusMessage ConstructionCommand MessageDocument MessageEvent MessageRequest-ReplyReturn AddressCorrelation IdentifierMessage SequenceMessage ExpirationFormat IndicatorInterlude: Simple MessagingJMS Request/Reply Example.NET Request/Reply ExampleJMS Publish/Subscribe ExampleMessage RoutingContent-Based RouterMessage FilterDynamic RouterRecipient ListSplitterAggregatorResequencerComposed Msg. ProcessorScatter-GatherRouting SlipProcess ManagerMessage BrokerMessage TransformationEnvelope WrapperContent EnricherContent FilterClaim CheckNormalizerCanonical Data ModelInterlude: Composed MessagingSynchronous (Web Services)Asynchronous (MSMQ)Asynchronous (TIBCO)Messaging EndpointsMessaging GatewayMessaging MapperTransactional ClientPolling ConsumerEvent-Driven ConsumerCompeting ConsumersMessage DispatcherSelective ConsumerDurable SubscriberIdempotent ReceiverService ActivatorSystem ManagementControl BusDetourWire TapMessage HistoryMessage StoreSmart ProxyTest MessageChannel PurgerInterlude: Systems Management ExampleInstrumenting Loan BrokerIntegration Patterns in PracticeCase Study: Bond Trading SystemConcluding RemarksEmerging StandardsAppendicesBibliographyRevision HistoryControl BusMessaging Patterns » System Management\nContents⇐ PrevNext ⇒\n\n\n\nNaturally, enterprise integration systems are distributed.  In fact, one of the defining qualities of an enterprise messaging system is to enable communication between disparate systems.  Messaging systems allow information to be routed and transformed so that data can be exchanged between these systems.  In most cases, these applications are spread across multiple networks, buildings, cities or continents.\n\n\n\tHow can we effectively administer a messaging system that is distributed across multiple platforms and a wide geographic area?  \n\t\nUse a Control Bus to manage an enterprise integration system.  The Control Bus uses the same messaging mechanism used by the application data, but uses separate channels to transmit data that is relevant to the management of components involved in the message flow.\tEach component in the system is now connected to two messaging subsystems:\n\nThe Application Message FlowThe Control Bus...\nRead the entire pattern in the book Enterprise Integration PatternsRelated patterns: Asynchronous Implementation with MSMQ, Content-Based Router, Loan Broker System Management, Test Message\n  Integration Pattern Language\n  \n    Message Construct.\n    Message\n    Command Message\n    Document Message\n    Event Message\n    Request-Reply\n    Return Address\n    Correlation Identifier\n    Message Sequence\n    Message Expiration\n    Format Indicator\n\n    Message Routing\n    Pipes-and-Filters\n    Message Router\n    Content-based Router\n    Message Filter\n    Dynamic Router\n    Recipient List\n    Splitter\n\n    Aggregator\n    Resequencer\n    Composed Msg. Processor\n    Scatter-Gather\n    Routing Slip\n    Process Manager\n    Message Broker\n\n    MessageTransformation\n    Message Translator\n    Envelope Wrapper\n    Content Enricher\n    Content Filter\n    Claim Check\n    Normalizer\n    Canonical Data Model\n\n    Messaging Endpoints\n    Message Endpoint\n    Messaging Gateway\n    Messaging Mapper\n    Transactional Client\n    Polling Consumer\n    Event-driven Consumer\n\n    Competing Consumers\n    Message Dispatcher\n    Selective Consumer\n    Durable Subscriber\n    Idempotent Receiver\n    Service Activator\n\n    Messaging Channels\n    Message Channel\n    Point-to-Point Channel\n    Publish-Subscr. Channel\n    Datatype Channel\n    Invalid Message Channel\n    Dead Letter Channel\n    Guaranteed Delivery\n    Channel Adapter\n    Messaging Bridge\n    Message Bus\n\n    Systems Mgmt.\n    Control Bus\n    Detour\n    Wire Tap\n    Message History\n    Message Store\n    Smart Proxy\n    Test Message\n    Channel Purger\n\n    \n  \n» Read the latest in My Blog» Get more insights from My Articles» See me live in my Upcoming TalksYou can reuse the following elements under the Creative Commons Attribution license: pattern icon, pattern name, problem and solution statements (in bold), and the sketch. Other portions are protected by copyright.Enterprise Integration PatternsThe de-facto language for designing asynchronous, distributed systems. Over 100,000 copies sold.The Software Architect Elevator\n       Rethink the role of architects as a connecting element across organizational layers. Acquire the technical, communication, and organizational skills to succeed in this new role.Cloud Strategy\n       Make your cloud migration a success by translating high-level goals into conscious decisions with well-understood trade-offs.Platform Strategy\n      Platforms can boost innovation through harmonization, but they aren't easy to build. Learn from over a decade of designing and rolling out IT platforms.© 2003, 2023  • Bobby Woolf • All rights reserved."
+    }
+  },
+  "block": {
+    "version": "1",
+    "dcrn": "Block::L1::AtRest",
+    "header": {
+      "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+      "block_id": "66349859",
+      "level": 1,
+      "timestamp": "1763987515",
+      "prev_id": "66349850",
+      "prev_proof": "MEQCIFBedxL0XPvWbc2RXSWTo4fHfwXGls6211W5a5Y0MSFAAiBecNEQzfhTTlS72nKmSFw2jEFjYbg0FvdeN6HjFmPlcQ=="
+    },
+    "transactions": [
+      {
+        "version": "2",
+        "dcrn": "Transaction::L1::Stripped",
+        "header": {
+          "txn_type": "url",
+          "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+          "txn_id": "ad194613-be45-4ba0-a78f-5a2716f7d478",
+          "block_id": "66349859",
+          "timestamp": "1763987510",
+          "tag": "",
+          "invoker": ""
+        },
+        "proof": {
+          "full": "s2BFIfcTKzNfVH210Avhkj/FMJFwjrVOZDnWYj1Fujo=",
+          "stripped": "MEQCIH2xfENjMZ4s8Fgi0/3sVqH7PS4+tBK0752RBA5a0B04AiBhZRDmA2YKiltvdInU2wWNVyKt7MZK43R2C4t1tG7nUw=="
+        }
+      }
+    ],
+    "proof": {
+      "scheme": "trust",
+      "proof": "MEQCIBtPL5SJeUsrIlzrvBngLjzdfBy5WKGzT48S23k9L4ScAiBI15rvn2AAuz1YgArsWF9IfOXiqgGe7dfnJ+P7ARooUg=="
+    }
+  },
+  "verifications": {
+    "L2": [],
+    "L3": [],
+    "L4": [],
+    "L5": []
+  }
+}

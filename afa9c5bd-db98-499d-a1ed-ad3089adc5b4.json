@@ -1,0 +1,98 @@
+{
+  "summary": {
+    "appliedTime": 0,
+    "timestamp": "1763986720",
+    "transactionType": "url",
+    "transactionId": "afa9c5bd-db98-499d-a1ed-ad3089adc5b4",
+    "securedBy": {
+      "networks": [],
+      "value": null
+    },
+    "hashPower": {
+      "combined": {
+        "value": null,
+        "units": ""
+      },
+      "networks": []
+    },
+    "verifications": [
+      {
+        "L1": 1
+      },
+      {
+        "L2": 0
+      },
+      {
+        "L3": 0
+      },
+      {
+        "L4": 0
+      },
+      {
+        "L5": 0
+      }
+    ]
+  },
+  "transaction": {
+    "dcrn": "Transaction::L1::FullTransaction",
+    "proof": {
+      "full": "tq1mfeRrvFgldEiHocU399W8EPYV+xAFTCepPEv6IV4=",
+      "stripped": "MEQCICuvLjK6ZHyX3uhDS4Tyx1NUvouwQ0+k2HYV1AkscZmjAiAFzNDW7K5ZSzuUv2SlGgiiHylE9+XJ1ak+YZWSjuiP4w=="
+    },
+    "header": {
+      "tag": "",
+      "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+      "txn_id": "afa9c5bd-db98-499d-a1ed-ad3089adc5b4",
+      "invoker": "",
+      "block_id": "66349701",
+      "txn_type": "url",
+      "timestamp": "1763986720"
+    },
+    "version": "2",
+    "payload": {
+      "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/CanonicalDataModel.html",
+      "page": "\nMessaging PatternsHOME PATTERNS RAMBLINGS ARTICLES TALKS DOWNLOAD BOOKS CONTACTMessaging PatternsTable of ContentsPrefaceIntroductionSolving Integration Problems using PatternsIntegration StylesFile TransferShared DatabaseRemote Procedure InvocationMessagingMessaging SystemsMessage ChannelMessagePipes and FiltersMessage RouterMessage TranslatorMessage EndpointMessaging ChannelsPoint-to-Point ChannelPublish-Subscribe ChannelDatatype ChannelInvalid Message ChannelDead Letter ChannelGuaranteed DeliveryChannel AdapterMessaging BridgeMessage BusMessage ConstructionCommand MessageDocument MessageEvent MessageRequest-ReplyReturn AddressCorrelation IdentifierMessage SequenceMessage ExpirationFormat IndicatorInterlude: Simple MessagingJMS Request/Reply Example.NET Request/Reply ExampleJMS Publish/Subscribe ExampleMessage RoutingContent-Based RouterMessage FilterDynamic RouterRecipient ListSplitterAggregatorResequencerComposed Msg. ProcessorScatter-GatherRouting SlipProcess ManagerMessage BrokerMessage TransformationEnvelope WrapperContent EnricherContent FilterClaim CheckNormalizerCanonical Data ModelInterlude: Composed MessagingSynchronous (Web Services)Asynchronous (MSMQ)Asynchronous (TIBCO)Messaging EndpointsMessaging GatewayMessaging MapperTransactional ClientPolling ConsumerEvent-Driven ConsumerCompeting ConsumersMessage DispatcherSelective ConsumerDurable SubscriberIdempotent ReceiverService ActivatorSystem ManagementControl BusDetourWire TapMessage HistoryMessage StoreSmart ProxyTest MessageChannel PurgerInterlude: Systems Management ExampleInstrumenting Loan BrokerIntegration Patterns in PracticeCase Study: Bond Trading SystemConcluding RemarksEmerging StandardsAppendicesBibliographyRevision HistoryCanonical Data ModelMessaging Patterns » Message Transformation\nContents⇐ PrevNext ⇒\n\n\nI am designing several applications to work together through Messaging. Each application has its own internal data format.\nHow can you minimize dependencies when integrating applications that use different data formats?\nTherefore, design a Canonical Data Model that is independent from any specific application. Require each application to produce and consume messages in this common format.The Canonical Data Model provides an additional level of indirection between application's individual data formats. If a new application is added to the integration solution only transformation between the Canonical Data Model has to created, independent from the number of applications that already participate. \nThe use a Canonical Data Model seems complicated if only a small number of applications participate in the integration solution. However, the solution quickly pays off as the number of applications increases. If we assume that each application sends and receives message to and from each other application, a solution consisting of 2 applications would require only 2 Message Translators if we translate between the applications' data formats directly whereas the Canonical Data Model requires 4 Message Translators. A solution consisting of 3 applications requires 6 Message Translators with either approach. However, a solution consisting of 6 applications requires 30(!) Message Translators without a Canonical Data Model and only 12 Message Translators when using a Canonical Data Model.\n...\nRead the entire pattern in the book Enterprise Integration PatternsRelated patterns: Format Indicator, Message Channel, Message Router, Introduction to Message Routing, Message Translator, Messaging, Messaging Mapper, Shared Database\n  Integration Pattern Language\n  \n    Message Construct.\n    Message\n    Command Message\n    Document Message\n    Event Message\n    Request-Reply\n    Return Address\n    Correlation Identifier\n    Message Sequence\n    Message Expiration\n    Format Indicator\n\n    Message Routing\n    Pipes-and-Filters\n    Message Router\n    Content-based Router\n    Message Filter\n    Dynamic Router\n    Recipient List\n    Splitter\n\n    Aggregator\n    Resequencer\n    Composed Msg. Processor\n    Scatter-Gather\n    Routing Slip\n    Process Manager\n    Message Broker\n\n    MessageTransformation\n    Message Translator\n    Envelope Wrapper\n    Content Enricher\n    Content Filter\n    Claim Check\n    Normalizer\n    Canonical Data Model\n\n    Messaging Endpoints\n    Message Endpoint\n    Messaging Gateway\n    Messaging Mapper\n    Transactional Client\n    Polling Consumer\n    Event-driven Consumer\n\n    Competing Consumers\n    Message Dispatcher\n    Selective Consumer\n    Durable Subscriber\n    Idempotent Receiver\n    Service Activator\n\n    Messaging Channels\n    Message Channel\n    Point-to-Point Channel\n    Publish-Subscr. Channel\n    Datatype Channel\n    Invalid Message Channel\n    Dead Letter Channel\n    Guaranteed Delivery\n    Channel Adapter\n    Messaging Bridge\n    Message Bus\n\n    Systems Mgmt.\n    Control Bus\n    Detour\n    Wire Tap\n    Message History\n    Message Store\n    Smart Proxy\n    Test Message\n    Channel Purger\n\n    \n  \n» Read the latest in My Blog» Get more insights from My Articles» See me live in my Upcoming TalksYou can reuse the following elements under the Creative Commons Attribution license: pattern icon, pattern name, problem and solution statements (in bold), and the sketch. Other portions are protected by copyright.Enterprise Integration PatternsThe de-facto language for designing asynchronous, distributed systems. Over 100,000 copies sold.The Software Architect Elevator\n       Rethink the role of architects as a connecting element across organizational layers. Acquire the technical, communication, and organizational skills to succeed in this new role.Cloud Strategy\n       Make your cloud migration a success by translating high-level goals into conscious decisions with well-understood trade-offs.Platform Strategy\n      Platforms can boost innovation through harmonization, but they aren't easy to build. Learn from over a decade of designing and rolling out IT platforms.© 2003, 2023  • Bobby Woolf • All rights reserved."
+    }
+  },
+  "block": {
+    "version": "1",
+    "dcrn": "Block::L1::AtRest",
+    "header": {
+      "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+      "block_id": "66349701",
+      "level": 1,
+      "timestamp": "1763986725",
+      "prev_id": "66349692",
+      "prev_proof": "MEUCIQCSxeF2WQeSg23ttdxcpHlYRI/i4wAGW+APks6DtP3wkAIgUPBb3+p+N4kxJiB13K4TwoCJKlFGdO1VhRziKIdkAew="
+    },
+    "transactions": [
+      {
+        "version": "2",
+        "dcrn": "Transaction::L1::Stripped",
+        "header": {
+          "txn_type": "url",
+          "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+          "txn_id": "afa9c5bd-db98-499d-a1ed-ad3089adc5b4",
+          "block_id": "66349701",
+          "timestamp": "1763986720",
+          "tag": "",
+          "invoker": ""
+        },
+        "proof": {
+          "full": "tq1mfeRrvFgldEiHocU399W8EPYV+xAFTCepPEv6IV4=",
+          "stripped": "MEQCICuvLjK6ZHyX3uhDS4Tyx1NUvouwQ0+k2HYV1AkscZmjAiAFzNDW7K5ZSzuUv2SlGgiiHylE9+XJ1ak+YZWSjuiP4w=="
+        }
+      }
+    ],
+    "proof": {
+      "scheme": "trust",
+      "proof": "MEUCIQCOEhItWbvIUIZOEYFzC1PMbDcY5EZDtC+xBWDuvIcLKQIgDbr4wVmg+EAMyo+p6L2AuBLOkkJiB6ssK7rhbi62g3w="
+    }
+  },
+  "verifications": {
+    "L2": [],
+    "L3": [],
+    "L4": [],
+    "L5": []
+  }
+}

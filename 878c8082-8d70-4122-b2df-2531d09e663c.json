@@ -1,0 +1,98 @@
+{
+  "summary": {
+    "appliedTime": 0,
+    "timestamp": "1763985380",
+    "transactionType": "url",
+    "transactionId": "878c8082-8d70-4122-b2df-2531d09e663c",
+    "securedBy": {
+      "networks": [],
+      "value": null
+    },
+    "hashPower": {
+      "combined": {
+        "value": null,
+        "units": ""
+      },
+      "networks": []
+    },
+    "verifications": [
+      {
+        "L1": 1
+      },
+      {
+        "L2": 0
+      },
+      {
+        "L3": 0
+      },
+      {
+        "L4": 0
+      },
+      {
+        "L5": 0
+      }
+    ]
+  },
+  "transaction": {
+    "dcrn": "Transaction::L1::FullTransaction",
+    "proof": {
+      "full": "yv0/EqfvSfOCeIVToZq+OS3TM+FO77fL/CvWJN59bgE=",
+      "stripped": "MEUCIQDam7mW2O8OhByRfjTfOE6xgO1anMz/qvkH+epSLtMECAIgNRV3sMOxOTKM33cnXUT9iOREDSh3w5Z+ymEFt/aAhqM="
+    },
+    "header": {
+      "tag": "",
+      "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+      "txn_id": "878c8082-8d70-4122-b2df-2531d09e663c",
+      "invoker": "",
+      "block_id": "66349433",
+      "txn_type": "url",
+      "timestamp": "1763985380"
+    },
+    "version": "2",
+    "payload": {
+      "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/DeadLetterChannel.html",
+      "page": "\nMessaging PatternsHOME PATTERNS RAMBLINGS ARTICLES TALKS DOWNLOAD BOOKS CONTACTMessaging PatternsTable of ContentsPrefaceIntroductionSolving Integration Problems using PatternsIntegration StylesFile TransferShared DatabaseRemote Procedure InvocationMessagingMessaging SystemsMessage ChannelMessagePipes and FiltersMessage RouterMessage TranslatorMessage EndpointMessaging ChannelsPoint-to-Point ChannelPublish-Subscribe ChannelDatatype ChannelInvalid Message ChannelDead Letter ChannelGuaranteed DeliveryChannel AdapterMessaging BridgeMessage BusMessage ConstructionCommand MessageDocument MessageEvent MessageRequest-ReplyReturn AddressCorrelation IdentifierMessage SequenceMessage ExpirationFormat IndicatorInterlude: Simple MessagingJMS Request/Reply Example.NET Request/Reply ExampleJMS Publish/Subscribe ExampleMessage RoutingContent-Based RouterMessage FilterDynamic RouterRecipient ListSplitterAggregatorResequencerComposed Msg. ProcessorScatter-GatherRouting SlipProcess ManagerMessage BrokerMessage TransformationEnvelope WrapperContent EnricherContent FilterClaim CheckNormalizerCanonical Data ModelInterlude: Composed MessagingSynchronous (Web Services)Asynchronous (MSMQ)Asynchronous (TIBCO)Messaging EndpointsMessaging GatewayMessaging MapperTransactional ClientPolling ConsumerEvent-Driven ConsumerCompeting ConsumersMessage DispatcherSelective ConsumerDurable SubscriberIdempotent ReceiverService ActivatorSystem ManagementControl BusDetourWire TapMessage HistoryMessage StoreSmart ProxyTest MessageChannel PurgerInterlude: Systems Management ExampleInstrumenting Loan BrokerIntegration Patterns in PracticeCase Study: Bond Trading SystemConcluding RemarksEmerging StandardsAppendicesBibliographyRevision HistoryDead Letter ChannelMessaging Patterns » Messaging Channels\nContents⇐ PrevNext ⇒\n\n\nAn enterprise is using Messaging to integrate applications.\nWhat will the messaging system do with a message it cannot deliver?\nWhen a messaging system determines that it cannot or should not deliver a message, it may elect to move the message to a Dead Letter Channel.The specific way a Dead Letter Channel works depends on the specific messaging system’s implementation, if it provides one at all. The channel may be called a “dead message queue” [Monson-Haefel, p.125] or dead letter queue (DLQ). [MQSeries], [Dickman, pp.28-29] Typically, each machine the messaging system is installed on has its own local Dead Letter Channel so that whatever machine a message dies on, it can be moved from one local queue to another without any networking uncertainties. This also records what machine the message died on. When the messaging system moves the message, it may also record the original channel the message was supposed to be delivered on.\n...\nRead the entire pattern in the book Enterprise Integration PatternsExample: Dead Letter Queue in Amazon SQSNEW\n\n\tMany hosted messaging systems, including Amazon's Simple Queuing Service (SQS) include a Dead Letter Channel. Amazon's Dead Letter Queue behavior is closely related to the way SQS delivers messages. After a consumer fetches a message from a queue, the messages remains on the queue, but hidden from other consumers to avoid fetching and processing the same message multiple times. After processing a message, the consumer is responsible for explicitly deleting the message. If the consumer doesn't delete the message, for example because because it crashed while processing the message, the message becomes visible again after the message's Visibility Timeout expires. Each time this happens, the message's receive count is increased. When this count reaches a configured limit, the message is considered undeliverable and placed in a designated Dead Letter Queue. Other AWS services like Amazon EventBridge also feature a Dead Letter Channel.\n\n  Example: Kafka ConnectNEW\n    Kafka Connect, Confluent's tool for data streaming to and from Kafka includes a Dead Letter Channel for sink connectors. As per the documentation, the Dead Letter Channel is active when the connector is configured to tolerate errors (otherwise, it'd abort and not send messages to any queue). The name of the Dead Letter Channel can easily be configured:\n\n    \n    errors.tolerance = all\nerrors.deadletterqueue.topic.name = <dead-letter-topic-name>\n\n\n\tRelated patterns: Invalid Message Channel, Message Expiration, Selective Consumer, Messaging\n  Integration Pattern Language\n  \n    Message Construct.\n    Message\n    Command Message\n    Document Message\n    Event Message\n    Request-Reply\n    Return Address\n    Correlation Identifier\n    Message Sequence\n    Message Expiration\n    Format Indicator\n\n    Message Routing\n    Pipes-and-Filters\n    Message Router\n    Content-based Router\n    Message Filter\n    Dynamic Router\n    Recipient List\n    Splitter\n\n    Aggregator\n    Resequencer\n    Composed Msg. Processor\n    Scatter-Gather\n    Routing Slip\n    Process Manager\n    Message Broker\n\n    MessageTransformation\n    Message Translator\n    Envelope Wrapper\n    Content Enricher\n    Content Filter\n    Claim Check\n    Normalizer\n    Canonical Data Model\n\n    Messaging Endpoints\n    Message Endpoint\n    Messaging Gateway\n    Messaging Mapper\n    Transactional Client\n    Polling Consumer\n    Event-driven Consumer\n\n    Competing Consumers\n    Message Dispatcher\n    Selective Consumer\n    Durable Subscriber\n    Idempotent Receiver\n    Service Activator\n\n    Messaging Channels\n    Message Channel\n    Point-to-Point Channel\n    Publish-Subscr. Channel\n    Datatype Channel\n    Invalid Message Channel\n    Dead Letter Channel\n    Guaranteed Delivery\n    Channel Adapter\n    Messaging Bridge\n    Message Bus\n\n    Systems Mgmt.\n    Control Bus\n    Detour\n    Wire Tap\n    Message History\n    Message Store\n    Smart Proxy\n    Test Message\n    Channel Purger\n\n    \n  \n» Read the latest in My Blog» Get more insights from My Articles» See me live in my Upcoming TalksYou can reuse the following elements under the Creative Commons Attribution license: pattern icon, pattern name, problem and solution statements (in bold), and the sketch. Other portions are protected by copyright.Enterprise Integration PatternsThe de-facto language for designing asynchronous, distributed systems. Over 100,000 copies sold.The Software Architect Elevator\n       Rethink the role of architects as a connecting element across organizational layers. Acquire the technical, communication, and organizational skills to succeed in this new role.Cloud Strategy\n       Make your cloud migration a success by translating high-level goals into conscious decisions with well-understood trade-offs.Platform Strategy\n      Platforms can boost innovation through harmonization, but they aren't easy to build. Learn from over a decade of designing and rolling out IT platforms.© 2003, 2023  • Bobby Woolf • All rights reserved."
+    }
+  },
+  "block": {
+    "version": "1",
+    "dcrn": "Block::L1::AtRest",
+    "header": {
+      "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+      "block_id": "66349433",
+      "level": 1,
+      "timestamp": "1763985385",
+      "prev_id": "66349426",
+      "prev_proof": "MEQCIGMNdk9N+vq6XIORRpkMqskA1VU0u+FCrue21g0g3LksAiACvipDA2/FTSDEP/IdwCT3z4N3ECBbFNCtRCCbIpukDg=="
+    },
+    "transactions": [
+      {
+        "version": "2",
+        "dcrn": "Transaction::L1::Stripped",
+        "header": {
+          "txn_type": "url",
+          "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+          "txn_id": "878c8082-8d70-4122-b2df-2531d09e663c",
+          "block_id": "66349433",
+          "timestamp": "1763985380",
+          "tag": "",
+          "invoker": ""
+        },
+        "proof": {
+          "full": "yv0/EqfvSfOCeIVToZq+OS3TM+FO77fL/CvWJN59bgE=",
+          "stripped": "MEUCIQDam7mW2O8OhByRfjTfOE6xgO1anMz/qvkH+epSLtMECAIgNRV3sMOxOTKM33cnXUT9iOREDSh3w5Z+ymEFt/aAhqM="
+        }
+      }
+    ],
+    "proof": {
+      "scheme": "trust",
+      "proof": "MEQCIFkfelH43CXbZhM512MPL36+tdmc0LXoLo6fQDozrS5EAiACzq51SsKgnIyEG9nTKibi0MgtT9Vlt7CUndPuA+ZKuQ=="
+    }
+  },
+  "verifications": {
+    "L2": [],
+    "L3": [],
+    "L4": [],
+    "L5": []
+  }
+}

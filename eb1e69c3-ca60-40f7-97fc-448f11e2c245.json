@@ -1,0 +1,98 @@
+{
+  "summary": {
+    "appliedTime": 0,
+    "timestamp": "1763986407",
+    "transactionType": "url",
+    "transactionId": "eb1e69c3-ca60-40f7-97fc-448f11e2c245",
+    "securedBy": {
+      "networks": [],
+      "value": null
+    },
+    "hashPower": {
+      "combined": {
+        "value": null,
+        "units": ""
+      },
+      "networks": []
+    },
+    "verifications": [
+      {
+        "L1": 1
+      },
+      {
+        "L2": 0
+      },
+      {
+        "L3": 0
+      },
+      {
+        "L4": 0
+      },
+      {
+        "L5": 0
+      }
+    ]
+  },
+  "transaction": {
+    "dcrn": "Transaction::L1::FullTransaction",
+    "proof": {
+      "full": "9ufMCewnmwRdLroTW29dctfRtils2XYdQ/6iYNt6R+U=",
+      "stripped": "MEUCIQCjmYHrW9VFuap8vWEP3BZOIlcb+bA+pVmUQfqGObYafQIgTYOwCEW2Oy0Zxb+FciQ+3Iiqax2Puyx8YPUVVTQ2Bi8="
+    },
+    "header": {
+      "tag": "",
+      "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+      "txn_id": "eb1e69c3-ca60-40f7-97fc-448f11e2c245",
+      "invoker": "",
+      "block_id": "66349638",
+      "txn_type": "url",
+      "timestamp": "1763986407"
+    },
+    "version": "2",
+    "payload": {
+      "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/RoutingTable.html",
+      "page": "\nMessaging PatternsHOME PATTERNS RAMBLINGS ARTICLES TALKS DOWNLOAD BOOKS CONTACTMessaging PatternsTable of ContentsPrefaceIntroductionSolving Integration Problems using PatternsIntegration StylesFile TransferShared DatabaseRemote Procedure InvocationMessagingMessaging SystemsMessage ChannelMessagePipes and FiltersMessage RouterMessage TranslatorMessage EndpointMessaging ChannelsPoint-to-Point ChannelPublish-Subscribe ChannelDatatype ChannelInvalid Message ChannelDead Letter ChannelGuaranteed DeliveryChannel AdapterMessaging BridgeMessage BusMessage ConstructionCommand MessageDocument MessageEvent MessageRequest-ReplyReturn AddressCorrelation IdentifierMessage SequenceMessage ExpirationFormat IndicatorInterlude: Simple MessagingJMS Request/Reply Example.NET Request/Reply ExampleJMS Publish/Subscribe ExampleMessage RoutingContent-Based RouterMessage FilterDynamic RouterRecipient ListSplitterAggregatorResequencerComposed Msg. ProcessorScatter-GatherRouting SlipProcess ManagerMessage BrokerMessage TransformationEnvelope WrapperContent EnricherContent FilterClaim CheckNormalizerCanonical Data ModelInterlude: Composed MessagingSynchronous (Web Services)Asynchronous (MSMQ)Asynchronous (TIBCO)Messaging EndpointsMessaging GatewayMessaging MapperTransactional ClientPolling ConsumerEvent-Driven ConsumerCompeting ConsumersMessage DispatcherSelective ConsumerDurable SubscriberIdempotent ReceiverService ActivatorSystem ManagementControl BusDetourWire TapMessage HistoryMessage StoreSmart ProxyTest MessageChannel PurgerInterlude: Systems Management ExampleInstrumenting Loan BrokerIntegration Patterns in PracticeCase Study: Bond Trading SystemConcluding RemarksEmerging StandardsAppendicesBibliographyRevision HistoryRouting SlipMessaging Patterns » Message Routing\nContents⇐ PrevNext ⇒\n\n\n\n\t\tMost of the routing patterns presented in this section route incoming messages to one or more destinations based on a set of rules.  Sometimes, though, we need to route a message not just to a single component, but through a whole series of components.  Let's assume, for example,  that we use a Pipes and Filters architecture to process incoming messages that have to undergo a sequence of processing steps and business rule validations.  Since the nature of the validations varies widely and may depend on external systems (e.g., credit card validations), we implement each type of step as a separate filter. Each filter inspects the incoming message, and applies the business rule(s) to the message.   If the message does not fulfill the conditions specified by the rules it is routed to an exception channel.  The channels between the filters determine the sequence of validations that the message needs to undergo.\n\n\t\tNow let's assume, though, that the set of validations to perform against each message depends on the message type (for example, purchase order request do not need credit card validation or customers who send orders over a VPN may not require decryption and authentication).  To accommodate this requirement we need to find a configuration that can route the message through a different sequence of filters depending on the type of the message.\n\n\t\n\nHow do we route a message consecutively through a series of processing steps when the sequence of steps is not known at design-time and may vary for each message?\n\nAttach a Routing Slip to each message, specifying the sequence of processing steps. Wrap each component with a special message router that reads the Routing Slip and routes the message to the next component in the list.We insert a special component into the beginning of the process that computes the list of required steps for each message. It then attaches the list as a Routing Slip to the message and starts the process by routing the message to the first processing step.  After successful processing, each processing step looks at the Routing Slip and passes the message to the next processing step specified in the routing table.\n...\nRead the entire pattern in the book Enterprise Integration PatternsRelated patterns: Content-Based Router, Message Filter, Message Router, Pipes and Filters, Process Manager, Publish-Subscribe Channel, Return Address\n  Integration Pattern Language\n  \n    Message Construct.\n    Message\n    Command Message\n    Document Message\n    Event Message\n    Request-Reply\n    Return Address\n    Correlation Identifier\n    Message Sequence\n    Message Expiration\n    Format Indicator\n\n    Message Routing\n    Pipes-and-Filters\n    Message Router\n    Content-based Router\n    Message Filter\n    Dynamic Router\n    Recipient List\n    Splitter\n\n    Aggregator\n    Resequencer\n    Composed Msg. Processor\n    Scatter-Gather\n    Routing Slip\n    Process Manager\n    Message Broker\n\n    MessageTransformation\n    Message Translator\n    Envelope Wrapper\n    Content Enricher\n    Content Filter\n    Claim Check\n    Normalizer\n    Canonical Data Model\n\n    Messaging Endpoints\n    Message Endpoint\n    Messaging Gateway\n    Messaging Mapper\n    Transactional Client\n    Polling Consumer\n    Event-driven Consumer\n\n    Competing Consumers\n    Message Dispatcher\n    Selective Consumer\n    Durable Subscriber\n    Idempotent Receiver\n    Service Activator\n\n    Messaging Channels\n    Message Channel\n    Point-to-Point Channel\n    Publish-Subscr. Channel\n    Datatype Channel\n    Invalid Message Channel\n    Dead Letter Channel\n    Guaranteed Delivery\n    Channel Adapter\n    Messaging Bridge\n    Message Bus\n\n    Systems Mgmt.\n    Control Bus\n    Detour\n    Wire Tap\n    Message History\n    Message Store\n    Smart Proxy\n    Test Message\n    Channel Purger\n\n    \n  \n» Read the latest in My Blog» Get more insights from My Articles» See me live in my Upcoming TalksYou can reuse the following elements under the Creative Commons Attribution license: pattern icon, pattern name, problem and solution statements (in bold), and the sketch. Other portions are protected by copyright.Enterprise Integration PatternsThe de-facto language for designing asynchronous, distributed systems. Over 100,000 copies sold.The Software Architect Elevator\n       Rethink the role of architects as a connecting element across organizational layers. Acquire the technical, communication, and organizational skills to succeed in this new role.Cloud Strategy\n       Make your cloud migration a success by translating high-level goals into conscious decisions with well-understood trade-offs.Platform Strategy\n      Platforms can boost innovation through harmonization, but they aren't easy to build. Learn from over a decade of designing and rolling out IT platforms.© 2003, 2023  • Bobby Woolf • All rights reserved."
+    }
+  },
+  "block": {
+    "version": "1",
+    "dcrn": "Block::L1::AtRest",
+    "header": {
+      "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+      "block_id": "66349638",
+      "level": 1,
+      "timestamp": "1763986410",
+      "prev_id": "66349632",
+      "prev_proof": "MEQCICxgQOcz7tk8l6AZ8hcvh6HyKLozLxH2dSdAhyxEOUR3AiAqWzWJJ3Md2dQd8IwUBYyU9D0Q8nxmO3VrSTuL+0npOA=="
+    },
+    "transactions": [
+      {
+        "version": "2",
+        "dcrn": "Transaction::L1::Stripped",
+        "header": {
+          "txn_type": "url",
+          "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+          "txn_id": "eb1e69c3-ca60-40f7-97fc-448f11e2c245",
+          "block_id": "66349638",
+          "timestamp": "1763986407",
+          "tag": "",
+          "invoker": ""
+        },
+        "proof": {
+          "full": "9ufMCewnmwRdLroTW29dctfRtils2XYdQ/6iYNt6R+U=",
+          "stripped": "MEUCIQCjmYHrW9VFuap8vWEP3BZOIlcb+bA+pVmUQfqGObYafQIgTYOwCEW2Oy0Zxb+FciQ+3Iiqax2Puyx8YPUVVTQ2Bi8="
+        }
+      }
+    ],
+    "proof": {
+      "scheme": "trust",
+      "proof": "MEQCIBuNtp1oZvgaVfO4Fe4doyoNLCs2SThWDYSu+YyxBQjDAiAsqSGzNIeSV4hDKQIgodcSqEYZJEO7qNkNRKHIqgDr1g=="
+    }
+  },
+  "verifications": {
+    "L2": [],
+    "L3": [],
+    "L4": [],
+    "L5": []
+  }
+}

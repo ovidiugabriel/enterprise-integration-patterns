@@ -1,0 +1,98 @@
+{
+  "summary": {
+    "appliedTime": 0,
+    "timestamp": "1763983277",
+    "transactionType": "url",
+    "transactionId": "96b6005f-d6ed-4aab-8171-b1b8bd3052a9",
+    "securedBy": {
+      "networks": [],
+      "value": null
+    },
+    "hashPower": {
+      "combined": {
+        "value": null,
+        "units": ""
+      },
+      "networks": []
+    },
+    "verifications": [
+      {
+        "L1": 1
+      },
+      {
+        "L2": 0
+      },
+      {
+        "L3": 0
+      },
+      {
+        "L4": 0
+      },
+      {
+        "L5": 0
+      }
+    ]
+  },
+  "transaction": {
+    "dcrn": "Transaction::L1::FullTransaction",
+    "proof": {
+      "full": "Tmt9ivXU9YNM+zEwUZ3CEd0YaasorUBMN+VQ8ttzMiA=",
+      "stripped": "MEUCIQDSuB2Vk+TGJSsKlE2anO+ewwOjYYcnM8MFeziXC11sfwIgcoc8SsuRwqJxdMAXLII2W4Llsx0jd5kXZMuz4mcC0z4="
+    },
+    "header": {
+      "tag": "",
+      "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+      "txn_id": "96b6005f-d6ed-4aab-8171-b1b8bd3052a9",
+      "invoker": "",
+      "block_id": "66349012",
+      "txn_type": "url",
+      "timestamp": "1763983277"
+    },
+    "version": "2",
+    "payload": {
+      "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/index.html",
+      "page": "\nMessaging PatternsHOME PATTERNS RAMBLINGS ARTICLES TALKS DOWNLOAD BOOKS CONTACT\nMessaging Patterns OverviewMessaging PatternsContentsNext ⇒This pattern catalog includes 65 integration patterns that we collected from integration projects and updated over two decades. They provide  technology-independent design guidance for developers and architects to develop and document robust integration solutions. The 65 messaging patterns are organized as follows (click on the image or view the Table of Contents):\n\n  Integration Pattern Language\n  \n    Message Construct.\n    Message\n    Command Message\n    Document Message\n    Event Message\n    Request-Reply\n    Return Address\n    Correlation Identifier\n    Message Sequence\n    Message Expiration\n    Format Indicator\n\n    Message Routing\n    Pipes-and-Filters\n    Message Router\n    Content-based Router\n    Message Filter\n    Dynamic Router\n    Recipient List\n    Splitter\n\n    Aggregator\n    Resequencer\n    Composed Msg. Processor\n    Scatter-Gather\n    Routing Slip\n    Process Manager\n    Message Broker\n\n    MessageTransformation\n    Message Translator\n    Envelope Wrapper\n    Content Enricher\n    Content Filter\n    Claim Check\n    Normalizer\n    Canonical Data Model\n\n    Messaging Endpoints\n    Message Endpoint\n    Messaging Gateway\n    Messaging Mapper\n    Transactional Client\n    Polling Consumer\n    Event-driven Consumer\n\n    Competing Consumers\n    Message Dispatcher\n    Selective Consumer\n    Durable Subscriber\n    Idempotent Receiver\n    Service Activator\n\n    Messaging Channels\n    Message Channel\n    Point-to-Point Channel\n    Publish-Subscr. Channel\n    Datatype Channel\n    Invalid Message Channel\n    Dead Letter Channel\n    Guaranteed Delivery\n    Channel Adapter\n    Messaging Bridge\n    Message Bus\n\n    Systems Mgmt.\n    Control Bus\n    Detour\n    Wire Tap\n    Message History\n    Message Store\n    Smart Proxy\n    Test Message\n    Channel Purger\n\n    \n  \n\n\n\t\t\tIntegration Styles document different ways applications can be integrated, providing a historical account of integration technologies.  All subsequent patterns follow the Messaging style.\n\t\t\tChannel Patterns describe how messages are transported across a Message Channel. Most messaging systems implement these patterns.\n\t\t\tMessage Construction Patterns describe the intent, form and content of the messages that travel across the messaging system. The Message pattern is the base pattern for this section. \n\t\t\tRouting Patterns discuss how messages are directed from a sender to the correct receiver(s). The patterns presented in this section are specializations of the Message Router pattern. \n\t\t\tTransformation Patterns change the content of a message, for example to accommodate different data formats used by the sending and the receiving system.  Data may have to be added, taken away or existing data may have to be rearranged.  The base pattern for this section is the Message Translator.\n\t\t\tEndpoint Patterns describe how applications produce or consume messages.\n\t\t\tSystem Management Patterns describe what's needed to keep a complex message-based system running smoothly.Why Enterprise Integration Patterns?Integration is a long-running topic in all aspects of software and IT, and it's too multi-faceted to be tackled with a simple 'cookbook' approach. Patterns, in contrast, document knowledge and experience that usually lives only in architects' heads. As accepted solutions to recurring problems, patterns are abstract enough to apply across integration technologies, but specific enough to provide hands-on guidance. They also provide a vocabulary to accurately describe solutions.\nPatterns are not 'invented'; they are harvested from repeated use in practice. If you have built integration solutions, you likely have used some of these patterns, maybe in slight variations and perhaps calling them by a different name. This site condenses that experience into a coherent collection of proven patterns that form an integration pattern language. Patterns live in a specific context. This first set of patterns focus on Messaging. We also started to harvest Conversation patterns.\nWhat products implement or use Enterprise Integration Patterns?The patterns are independent of a specific implementation and help you design better solutions with any of the following platforms:\n\nOpen source ESB's like Mule ESB, JBoss Fuse, Open ESB, WSo2, Spring Integration, or Talend ESBMessage Brokers like ActiveMQ, Apache Kafka, or RabbitMQEAI and SOA platforms, such as IBM WebSphere MQ, TIBCO, Vitria, Oracle Service Bus, WebMethods (now Software AG), Microsoft BizTalk, or Fiorano.Cloud-based integration, including Amazon Simple Queue Service (SQS), Amazon EventBridge, Google Cloud Pub/Sub, or Azure Service Bus.JMS-based messaging systemsMicrosoft technologies like MSMQ or Windows Communication Foundation (WCF)How can you use the Patterns?To encourage widespread use of the integration pattern language, many parts are available under open source licensing. You are free to use the pattern name, icon, problem and solution statements, and the sketches (the diagram below the solution statement) under the Creative Commons Attribution license.\nThe CC-BY license allows you share, use and modify these elements as long as you give proper attribution, such as a link to this site or a citation of the book. See the license for more detail.You can do a lot more with the patterns:\n\nBuild. Many open-source frameworks, such as Mule, Apache Camel, or Spring Integration incorporate our patterns. You can not only think in integration patterns, but also to code in them!Document. You can create design documents using our icon language by downloading the Visio stencil or using the OmniGraffle stencil created by one of our readers. Read. The book Enterprise Integration Patterns (Addison-Wesley, ISBN 0321200683) contains the full description of each pattern with plenty of examples -- over 700 pages worth of material. You can also read the full text on-line on Safari (with membership).Teach. A number of professors use our material in lectures. If you are interested in getting access to material for academic purposes, please contact us.What about REST / SOA / Serverless / EDA Patterns?The integration problems we solve today remain frustratingly similar to 20 years ago. The design knowledhe encapsulated in the patterns does not age like specific technologies. A list of modern examples shows how the patterns apply to integration technologies like Kafka, Google Cloud Pub/Sub, Amazon SQS or REST. I've also re-implemented the Loan Broker example application in AWS Lambda, EventBridge, and Step Functions and GCP PubSub and Workflows.\nBe Part of the CommunityFeel free to connect on LinkedIn. We welcome your feedback!\nContributorsThe patterns on this site are the result of discussions involving numerous individuals. Kyle Brown (co-author of \"Enterprise Java Programming for IBM WebSphere\" and \"The Design Patterns Smalltalk Companion\"), John Crupi (co-author of \"Core J2EE Patterns\"), Martin Fowler (author of too many books to mention here), Rachel Reinitz, Mark Weitzel were part of the original discussions. Conrad D'Cruz, Sean Neville, Mike Rettig, Jonathan Simon ended up authoring examples, case studies, and a chapter on the future of integration.\n» Read the latest in My Blog» Get more insights from My Articles» See me live in my Upcoming TalksEnterprise Integration PatternsThe de-facto language for designing asynchronous, distributed systems. Over 100,000 copies sold.The Software Architect Elevator\n       Rethink the role of architects as a connecting element across organizational layers. Acquire the technical, communication, and organizational skills to succeed in this new role.Cloud Strategy\n       Make your cloud migration a success by translating high-level goals into conscious decisions with well-understood trade-offs.Platform Strategy\n      Platforms can boost innovation through harmonization, but they aren't easy to build. Learn from over a decade of designing and rolling out IT platforms.© 2003, 2023  • Bobby Woolf • All rights reserved."
+    }
+  },
+  "block": {
+    "version": "1",
+    "dcrn": "Block::L1::AtRest",
+    "header": {
+      "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+      "block_id": "66349012",
+      "level": 1,
+      "timestamp": "1763983280",
+      "prev_id": "66348920",
+      "prev_proof": "MEQCIFvczSN+HbcVwER0nhuWMvdqz3BnE6R/C6vZMhJ2r3VuAiAP07cUrM7Hvd0gFUq9vyR6kVjcpGiPEkJhbsDtCPiXBQ=="
+    },
+    "transactions": [
+      {
+        "version": "2",
+        "dcrn": "Transaction::L1::Stripped",
+        "header": {
+          "txn_type": "url",
+          "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+          "txn_id": "96b6005f-d6ed-4aab-8171-b1b8bd3052a9",
+          "block_id": "66349012",
+          "timestamp": "1763983277",
+          "tag": "",
+          "invoker": ""
+        },
+        "proof": {
+          "full": "Tmt9ivXU9YNM+zEwUZ3CEd0YaasorUBMN+VQ8ttzMiA=",
+          "stripped": "MEUCIQDSuB2Vk+TGJSsKlE2anO+ewwOjYYcnM8MFeziXC11sfwIgcoc8SsuRwqJxdMAXLII2W4Llsx0jd5kXZMuz4mcC0z4="
+        }
+      }
+    ],
+    "proof": {
+      "scheme": "trust",
+      "proof": "MEQCIHypocJrh1KNDR62Zwn7qpETgOBA7BYA7GPziLEluGm4AiBqNoZWX1crM8zq0Lhm3ANu5fH66L7v5t2A2jGuWeGIpw=="
+    }
+  },
+  "verifications": {
+    "L2": [],
+    "L3": [],
+    "L4": [],
+    "L5": []
+  }
+}

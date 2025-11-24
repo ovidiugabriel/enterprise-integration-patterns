@@ -1,0 +1,98 @@
+{
+  "summary": {
+    "appliedTime": 0,
+    "timestamp": "1763985739",
+    "transactionType": "url",
+    "transactionId": "e383fda0-12e4-44a1-8455-5d1facea9ece",
+    "securedBy": {
+      "networks": [],
+      "value": null
+    },
+    "hashPower": {
+      "combined": {
+        "value": null,
+        "units": ""
+      },
+      "networks": []
+    },
+    "verifications": [
+      {
+        "L1": 1
+      },
+      {
+        "L2": 0
+      },
+      {
+        "L3": 0
+      },
+      {
+        "L4": 0
+      },
+      {
+        "L5": 0
+      }
+    ]
+  },
+  "transaction": {
+    "dcrn": "Transaction::L1::FullTransaction",
+    "proof": {
+      "full": "LS+rXCiG/TI5XBrBQTnMjuh7Ium3enbgEfCoMa3uV7w=",
+      "stripped": "MEUCIQC0pR9Yt3Ic/8cy/UX3Xf1JzEPBCTIJw891PxbFeadfOwIgLIIbNfpeoJ0yksNxCV9xnZIkVZGQy8e9jA9fBtx3y98="
+    },
+    "header": {
+      "tag": "",
+      "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+      "txn_id": "e383fda0-12e4-44a1-8455-5d1facea9ece",
+      "invoker": "",
+      "block_id": "66349504",
+      "txn_type": "url",
+      "timestamp": "1763985739"
+    },
+    "version": "2",
+    "payload": {
+      "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/ReturnAddress.html",
+      "page": "\nMessaging PatternsHOME PATTERNS RAMBLINGS ARTICLES TALKS DOWNLOAD BOOKS CONTACTMessaging PatternsTable of ContentsPrefaceIntroductionSolving Integration Problems using PatternsIntegration StylesFile TransferShared DatabaseRemote Procedure InvocationMessagingMessaging SystemsMessage ChannelMessagePipes and FiltersMessage RouterMessage TranslatorMessage EndpointMessaging ChannelsPoint-to-Point ChannelPublish-Subscribe ChannelDatatype ChannelInvalid Message ChannelDead Letter ChannelGuaranteed DeliveryChannel AdapterMessaging BridgeMessage BusMessage ConstructionCommand MessageDocument MessageEvent MessageRequest-ReplyReturn AddressCorrelation IdentifierMessage SequenceMessage ExpirationFormat IndicatorInterlude: Simple MessagingJMS Request/Reply Example.NET Request/Reply ExampleJMS Publish/Subscribe ExampleMessage RoutingContent-Based RouterMessage FilterDynamic RouterRecipient ListSplitterAggregatorResequencerComposed Msg. ProcessorScatter-GatherRouting SlipProcess ManagerMessage BrokerMessage TransformationEnvelope WrapperContent EnricherContent FilterClaim CheckNormalizerCanonical Data ModelInterlude: Composed MessagingSynchronous (Web Services)Asynchronous (MSMQ)Asynchronous (TIBCO)Messaging EndpointsMessaging GatewayMessaging MapperTransactional ClientPolling ConsumerEvent-Driven ConsumerCompeting ConsumersMessage DispatcherSelective ConsumerDurable SubscriberIdempotent ReceiverService ActivatorSystem ManagementControl BusDetourWire TapMessage HistoryMessage StoreSmart ProxyTest MessageChannel PurgerInterlude: Systems Management ExampleInstrumenting Loan BrokerIntegration Patterns in PracticeCase Study: Bond Trading SystemConcluding RemarksEmerging StandardsAppendicesBibliographyRevision HistoryReturn AddressMessaging Patterns » Message Construction\nContents⇐ PrevNext ⇒\n\n\nMy application is using Messaging to perform a Request-Reply.\nHow does a replier know where to send the reply?\nThe request message should contain a Return Address that indicates where to send the reply message.This way, the replier does not need to know where to send the reply, it can just ask the request. If different messages to the same replier require replies to different places, the replier knows where to send the reply for each request. This encapsulates the knowledge of what channels to use for requests and replies within the requestor so those decisions do not have to be hard coded within the replier. A Return Address is put in the header of a message because it’s not part of the data being transmitted.\n...\nRead the entire pattern in the book Enterprise Integration PatternsExample: Golang ChannelsNEW\n    In Go, channels are first-class language constructs, making it easy to specify a channel as return address by including a field of type chan in the structure to be passed as the request: \n\n    \n    type Request struct {\n  data        []int\n  resultChan  chan int\n}\n    A function handling requests can now publish responses to the channel provided in the Request structure:\n\nfunc handle(queue chan *Request) {\n  for req := range queue {\n    req.resultChan <- sum(req.data)\n  }\n}\n    Requestors can now specify the desired return channel with the request as in the following example:\n\n  reqChannel := make(chan *Request, 10)\ngo handle(reqChannel)\n// Make two requests with separate return channels\nrequest1 := &Request{[]int{3, 4, 5}, make(chan int)}\nrequest2 := &Request{[]int{1, 2, 3}, make(chan int)}\nreqChannel <- request1\nreqChannel <- request2\n  \n// Receive results on respective channels\nfmt.Printf(\"answer: %d %d\\n\", <-request1.resultChan, <-request2.resultChan)\n  \n  Find the source for this code snippet on Github\n\n  Related patterns: Correlation Identifier, Emerging Standards and Futures in Enterprise Integration, Message Channel, Messaging, Request-Reply\n  Integration Pattern Language\n  \n    Message Construct.\n    Message\n    Command Message\n    Document Message\n    Event Message\n    Request-Reply\n    Return Address\n    Correlation Identifier\n    Message Sequence\n    Message Expiration\n    Format Indicator\n\n    Message Routing\n    Pipes-and-Filters\n    Message Router\n    Content-based Router\n    Message Filter\n    Dynamic Router\n    Recipient List\n    Splitter\n\n    Aggregator\n    Resequencer\n    Composed Msg. Processor\n    Scatter-Gather\n    Routing Slip\n    Process Manager\n    Message Broker\n\n    MessageTransformation\n    Message Translator\n    Envelope Wrapper\n    Content Enricher\n    Content Filter\n    Claim Check\n    Normalizer\n    Canonical Data Model\n\n    Messaging Endpoints\n    Message Endpoint\n    Messaging Gateway\n    Messaging Mapper\n    Transactional Client\n    Polling Consumer\n    Event-driven Consumer\n\n    Competing Consumers\n    Message Dispatcher\n    Selective Consumer\n    Durable Subscriber\n    Idempotent Receiver\n    Service Activator\n\n    Messaging Channels\n    Message Channel\n    Point-to-Point Channel\n    Publish-Subscr. Channel\n    Datatype Channel\n    Invalid Message Channel\n    Dead Letter Channel\n    Guaranteed Delivery\n    Channel Adapter\n    Messaging Bridge\n    Message Bus\n\n    Systems Mgmt.\n    Control Bus\n    Detour\n    Wire Tap\n    Message History\n    Message Store\n    Smart Proxy\n    Test Message\n    Channel Purger\n\n    \n  \n» Read the latest in My Blog» Get more insights from My Articles» See me live in my Upcoming TalksYou can reuse the following elements under the Creative Commons Attribution license: pattern icon, pattern name, problem and solution statements (in bold), and the sketch. Other portions are protected by copyright.Enterprise Integration PatternsThe de-facto language for designing asynchronous, distributed systems. Over 100,000 copies sold.The Software Architect Elevator\n       Rethink the role of architects as a connecting element across organizational layers. Acquire the technical, communication, and organizational skills to succeed in this new role.Cloud Strategy\n       Make your cloud migration a success by translating high-level goals into conscious decisions with well-understood trade-offs.Platform Strategy\n      Platforms can boost innovation through harmonization, but they aren't easy to build. Learn from over a decade of designing and rolling out IT platforms.© 2003, 2023  • Bobby Woolf • All rights reserved."
+    }
+  },
+  "block": {
+    "version": "1",
+    "dcrn": "Block::L1::AtRest",
+    "header": {
+      "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+      "block_id": "66349504",
+      "level": 1,
+      "timestamp": "1763985740",
+      "prev_id": "66349500",
+      "prev_proof": "MEQCIDu8avXJ6gw4ZpDQigM/Gjy+28V2ok4hENXu91LaZoW8AiAkQOXdMDAqOlpryBfVgjIezi+7oZ3ByyXdSG0IHWhMkg=="
+    },
+    "transactions": [
+      {
+        "version": "2",
+        "dcrn": "Transaction::L1::Stripped",
+        "header": {
+          "txn_type": "url",
+          "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+          "txn_id": "e383fda0-12e4-44a1-8455-5d1facea9ece",
+          "block_id": "66349504",
+          "timestamp": "1763985739",
+          "tag": "",
+          "invoker": ""
+        },
+        "proof": {
+          "full": "LS+rXCiG/TI5XBrBQTnMjuh7Ium3enbgEfCoMa3uV7w=",
+          "stripped": "MEUCIQC0pR9Yt3Ic/8cy/UX3Xf1JzEPBCTIJw891PxbFeadfOwIgLIIbNfpeoJ0yksNxCV9xnZIkVZGQy8e9jA9fBtx3y98="
+        }
+      }
+    ],
+    "proof": {
+      "scheme": "trust",
+      "proof": "MEQCIHuXYy/Dph42src8H59q/yBL6lJYBptxTqbmo3rW1K42AiAAjtpidY413/LRnUEXDvY7zZnjPSEt/ZgepexlYGWB7w=="
+    }
+  },
+  "verifications": {
+    "L2": [],
+    "L3": [],
+    "L4": [],
+    "L5": []
+  }
+}

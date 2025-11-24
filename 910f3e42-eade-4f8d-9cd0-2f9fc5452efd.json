@@ -1,0 +1,98 @@
+{
+  "summary": {
+    "appliedTime": 0,
+    "timestamp": "1763986103",
+    "transactionType": "url",
+    "transactionId": "910f3e42-eade-4f8d-9cd0-2f9fc5452efd",
+    "securedBy": {
+      "networks": [],
+      "value": null
+    },
+    "hashPower": {
+      "combined": {
+        "value": null,
+        "units": ""
+      },
+      "networks": []
+    },
+    "verifications": [
+      {
+        "L1": 1
+      },
+      {
+        "L2": 0
+      },
+      {
+        "L3": 0
+      },
+      {
+        "L4": 0
+      },
+      {
+        "L5": 0
+      }
+    ]
+  },
+  "transaction": {
+    "dcrn": "Transaction::L1::FullTransaction",
+    "proof": {
+      "full": "3oi8Qd0I7c+EfmHWL+BJ61pEAcNiRlcbsDtJZQ3tX2s=",
+      "stripped": "MEQCIDgK8AZUdiA3rEhMkX7SmyPKF3zVUT2Bo3j2fiYES8pXAiBunsMpqjB6ssxH19g+xJOPpZS/aTbQ1hKpyMLurnZw6A=="
+    },
+    "header": {
+      "tag": "",
+      "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+      "txn_id": "910f3e42-eade-4f8d-9cd0-2f9fc5452efd",
+      "invoker": "",
+      "block_id": "66349577",
+      "txn_type": "url",
+      "timestamp": "1763986103"
+    },
+    "version": "2",
+    "payload": {
+      "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/Filter.html",
+      "page": "\nMessaging PatternsHOME PATTERNS RAMBLINGS ARTICLES TALKS DOWNLOAD BOOKS CONTACTMessaging PatternsTable of ContentsPrefaceIntroductionSolving Integration Problems using PatternsIntegration StylesFile TransferShared DatabaseRemote Procedure InvocationMessagingMessaging SystemsMessage ChannelMessagePipes and FiltersMessage RouterMessage TranslatorMessage EndpointMessaging ChannelsPoint-to-Point ChannelPublish-Subscribe ChannelDatatype ChannelInvalid Message ChannelDead Letter ChannelGuaranteed DeliveryChannel AdapterMessaging BridgeMessage BusMessage ConstructionCommand MessageDocument MessageEvent MessageRequest-ReplyReturn AddressCorrelation IdentifierMessage SequenceMessage ExpirationFormat IndicatorInterlude: Simple MessagingJMS Request/Reply Example.NET Request/Reply ExampleJMS Publish/Subscribe ExampleMessage RoutingContent-Based RouterMessage FilterDynamic RouterRecipient ListSplitterAggregatorResequencerComposed Msg. ProcessorScatter-GatherRouting SlipProcess ManagerMessage BrokerMessage TransformationEnvelope WrapperContent EnricherContent FilterClaim CheckNormalizerCanonical Data ModelInterlude: Composed MessagingSynchronous (Web Services)Asynchronous (MSMQ)Asynchronous (TIBCO)Messaging EndpointsMessaging GatewayMessaging MapperTransactional ClientPolling ConsumerEvent-Driven ConsumerCompeting ConsumersMessage DispatcherSelective ConsumerDurable SubscriberIdempotent ReceiverService ActivatorSystem ManagementControl BusDetourWire TapMessage HistoryMessage StoreSmart ProxyTest MessageChannel PurgerInterlude: Systems Management ExampleInstrumenting Loan BrokerIntegration Patterns in PracticeCase Study: Bond Trading SystemConcluding RemarksEmerging StandardsAppendicesBibliographyRevision HistoryMessage FilterMessaging Patterns » Message Routing\nContents⇐ PrevNext ⇒\n\n\n\n\tContinuing with the order processing example, let's assume that company management publishes price changes and promotions to large customers. Whenever a price for an item changes, we send a message notifying the customer.  We do the same if we are running a special promotion, e.g. all widgets are 10% off in the month of November.  Some customers may be interested in receiving price updates or promotions only related to specific items.  If I purchase primarily gadgets, I may not be interested in knowing whether widgets are on sale or not.\n\t\nHow can a component avoid receiving uninteresting messages?\nUse a special kind of Message Router, a Message Filter, to eliminate undesired messages from a channel based on a set of criteria.The Message Filter has only a single output channel. If the message content matches the criteria specified by the Message Filter, the message is routed to the output channel.  If the message content does not match the criteria, the message is discarded. \n...\nRead the entire pattern in the book Enterprise Integration PatternsExample: RabbitMQ BindingsNEW\n  \n  RabbitMQ allows a straightforward implementation of Publish-Subscribe Channel with Message Filters via a direct exchange. Exchanges are a concept which is distinct from a queue. Generally, message producers publish messages to an exchange, which controls how the message is propagated to other queues. For example, a \"fanout\" exchange simply propagates a message to all subscribed queues while a \"direct\" exchange allows subscribing queues to express a filter condition for the messages they want to receive.\n\n\n  A direct exchange places incoming messages into a subscribing queue based on a message's routing key and the queue's binding key. Multiple binding keys are allowed per queue and multiple queues can use the same binding key, which results in each of them receiving a copy of the queue.\n\n  \n  Mapping RabbitMQ Concepts to Enterprise Integration Patterns\t\n  \n\n  The Widgets and Gadgets example from above can be implemented quite easily with a single direct exchange and two queues bound to this exchange, each with its respective filter. A helper method helps create a new queue, bind it to the exchange with the filter, and setup a Event-Driven Consumer that simply prints out messages.\n\n\nstatic void filteredReceive(final Channel channel, String filter, String exchangeName) throws IOException {\n\n  System.out.println(filter + \" waiting for messages. To exit press CTRL+C\");\n\n  Consumer consumer = new DefaultConsumer(channel) {\n    @Override\n    public void handleDelivery(String consumerTag, Envelope envelope, AMQP.BasicProperties properties, byte[] body)\n            throws IOException {\n      String message = new String(body, \"UTF-8\");\n      System.out.println(filter + \" Received '\" + message + \"'\");\n    }\n  };\n\n  String queueName = channel.queueDeclare().getQueue();\n  channel.queueBind(queueName, EXCHANGE_NAME, filter);\n\n  boolean autoAck = true;\n  channel.basicConsume(queueName, autoAck, consumer);\n}\n\n\nThe consumer is a simple Event-Driven Consumer that is called every time a message is received. The following lines generate a new private queue and bind it to the exchange with the specified filter string. Lastly, the consumer implementation is attached to the queue.\n  \n\nWe can now create the direct exchange and start multiple of these consumers, giving each a respective binding key:\n\n\nchannel.exchangeDeclare(EXCHANGE_NAME, \"direct\");\n\nfilteredReceive(channel, \"Widget\", EXCHANGE_NAME);\nfilteredReceive(channel, \"Gadget\", EXCHANGE_NAME);\n\n\n  Lastly, we publish some messages against the exchange with different message keys:\n\n\nchannel.exchangeDeclare(EXCHANGE_NAME, \"direct\");\n\nsendMessage(channel, EXCHANGE_NAME, \"Widget\", \"Hello EIP Widget!\");\nsendMessage(channel, EXCHANGE_NAME, \"Gadget\", \"Hello EIP Gadget!\");\n\n\n  sendMessage is a simple helper method:\n\n\nstatic void sendMessage(Channel channel, String exchange, String key, String message) throws IOException {\n  channel.basicPublish(exchange, key, null, message.getBytes());\n  System.out.println(\" [x] Sent '\" + message + \"'\");\n}\n\n\n  You can run this code and observe that RabbitMQ filters the messages according to their key:\n\n\nWidget waiting for messages. To exit press CTRL+C\nGadget waiting for messages. To exit press CTRL+C\nWidget Received 'Hello EIP Widget!'\nGadget Received 'Hello EIP Gadget!'\n\n\n  The complete source code for this example can be found on Github.\n\n\n  Related patterns: Content-Based Router, Event-Driven Consumer, Message Router, Selective Consumer, Publish-Subscribe Channel, Recipient List\n  Integration Pattern Language\n  \n    Message Construct.\n    Message\n    Command Message\n    Document Message\n    Event Message\n    Request-Reply\n    Return Address\n    Correlation Identifier\n    Message Sequence\n    Message Expiration\n    Format Indicator\n\n    Message Routing\n    Pipes-and-Filters\n    Message Router\n    Content-based Router\n    Message Filter\n    Dynamic Router\n    Recipient List\n    Splitter\n\n    Aggregator\n    Resequencer\n    Composed Msg. Processor\n    Scatter-Gather\n    Routing Slip\n    Process Manager\n    Message Broker\n\n    MessageTransformation\n    Message Translator\n    Envelope Wrapper\n    Content Enricher\n    Content Filter\n    Claim Check\n    Normalizer\n    Canonical Data Model\n\n    Messaging Endpoints\n    Message Endpoint\n    Messaging Gateway\n    Messaging Mapper\n    Transactional Client\n    Polling Consumer\n    Event-driven Consumer\n\n    Competing Consumers\n    Message Dispatcher\n    Selective Consumer\n    Durable Subscriber\n    Idempotent Receiver\n    Service Activator\n\n    Messaging Channels\n    Message Channel\n    Point-to-Point Channel\n    Publish-Subscr. Channel\n    Datatype Channel\n    Invalid Message Channel\n    Dead Letter Channel\n    Guaranteed Delivery\n    Channel Adapter\n    Messaging Bridge\n    Message Bus\n\n    Systems Mgmt.\n    Control Bus\n    Detour\n    Wire Tap\n    Message History\n    Message Store\n    Smart Proxy\n    Test Message\n    Channel Purger\n\n    \n  \n» Read the latest in My Blog» Get more insights from My Articles» See me live in my Upcoming TalksYou can reuse the following elements under the Creative Commons Attribution license: pattern icon, pattern name, problem and solution statements (in bold), and the sketch. Other portions are protected by copyright.Enterprise Integration PatternsThe de-facto language for designing asynchronous, distributed systems. Over 100,000 copies sold.The Software Architect Elevator\n       Rethink the role of architects as a connecting element across organizational layers. Acquire the technical, communication, and organizational skills to succeed in this new role.Cloud Strategy\n       Make your cloud migration a success by translating high-level goals into conscious decisions with well-understood trade-offs.Platform Strategy\n      Platforms can boost innovation through harmonization, but they aren't easy to build. Learn from over a decade of designing and rolling out IT platforms.© 2003, 2023  • Bobby Woolf • All rights reserved."
+    }
+  },
+  "block": {
+    "version": "1",
+    "dcrn": "Block::L1::AtRest",
+    "header": {
+      "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+      "block_id": "66349577",
+      "level": 1,
+      "timestamp": "1763986105",
+      "prev_id": "66349571",
+      "prev_proof": "MEUCIQC4Laxfdqa0emc2BoA+E8lAugeS98NH6sl/l43AikdLpQIgaGxAmd35AvIwLrj/04aavKpOFp9+4xdRWyPhfarvbRE="
+    },
+    "transactions": [
+      {
+        "version": "2",
+        "dcrn": "Transaction::L1::Stripped",
+        "header": {
+          "txn_type": "url",
+          "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+          "txn_id": "910f3e42-eade-4f8d-9cd0-2f9fc5452efd",
+          "block_id": "66349577",
+          "timestamp": "1763986103",
+          "tag": "",
+          "invoker": ""
+        },
+        "proof": {
+          "full": "3oi8Qd0I7c+EfmHWL+BJ61pEAcNiRlcbsDtJZQ3tX2s=",
+          "stripped": "MEQCIDgK8AZUdiA3rEhMkX7SmyPKF3zVUT2Bo3j2fiYES8pXAiBunsMpqjB6ssxH19g+xJOPpZS/aTbQ1hKpyMLurnZw6A=="
+        }
+      }
+    ],
+    "proof": {
+      "scheme": "trust",
+      "proof": "MEUCIQCYDXPa/WqNEpq2SPAYJ418zse2YZAJUVRwF2cWaQTCOgIgW5qb35tPejg0arOzuuLlvvckLjxiPOXJH4UYdON6Ul8="
+    }
+  },
+  "verifications": {
+    "L2": [],
+    "L3": [],
+    "L4": [],
+    "L5": []
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "summary": {
+    "appliedTime": 0,
+    "timestamp": "1763985263",
+    "transactionType": "url",
+    "transactionId": "3036bfda-6a32-4ebf-acad-408171d90c53",
+    "securedBy": {
+      "networks": [],
+      "value": null
+    },
+    "hashPower": {
+      "combined": {
+        "value": null,
+        "units": ""
+      },
+      "networks": []
+    },
+    "verifications": [
+      {
+        "L1": 1
+      },
+      {
+        "L2": 0
+      },
+      {
+        "L3": 0
+      },
+      {
+        "L4": 0
+      },
+      {
+        "L5": 0
+      }
+    ]
+  },
+  "transaction": {
+    "dcrn": "Transaction::L1::FullTransaction",
+    "proof": {
+      "full": "RgDUsIW7AURo3m80hpk23PylkUE2nRzpYm642T7G89k=",
+      "stripped": "MEQCIAfc/YwfI9yJ2px0cHHSOYRgism4WzDNXFdd4FIcIy5hAiBAXOalKYMSh76X+UEsu0fpFR3dH/9I9Zdhzgm1xgL+GA=="
+    },
+    "header": {
+      "tag": "",
+      "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+      "txn_id": "3036bfda-6a32-4ebf-acad-408171d90c53",
+      "invoker": "",
+      "block_id": "66349409",
+      "txn_type": "url",
+      "timestamp": "1763985263"
+    },
+    "version": "2",
+    "payload": {
+      "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/PublishSubscribeChannel.html",
+      "page": "\nMessaging PatternsHOME PATTERNS RAMBLINGS ARTICLES TALKS DOWNLOAD BOOKS CONTACTMessaging PatternsTable of ContentsPrefaceIntroductionSolving Integration Problems using PatternsIntegration StylesFile TransferShared DatabaseRemote Procedure InvocationMessagingMessaging SystemsMessage ChannelMessagePipes and FiltersMessage RouterMessage TranslatorMessage EndpointMessaging ChannelsPoint-to-Point ChannelPublish-Subscribe ChannelDatatype ChannelInvalid Message ChannelDead Letter ChannelGuaranteed DeliveryChannel AdapterMessaging BridgeMessage BusMessage ConstructionCommand MessageDocument MessageEvent MessageRequest-ReplyReturn AddressCorrelation IdentifierMessage SequenceMessage ExpirationFormat IndicatorInterlude: Simple MessagingJMS Request/Reply Example.NET Request/Reply ExampleJMS Publish/Subscribe ExampleMessage RoutingContent-Based RouterMessage FilterDynamic RouterRecipient ListSplitterAggregatorResequencerComposed Msg. ProcessorScatter-GatherRouting SlipProcess ManagerMessage BrokerMessage TransformationEnvelope WrapperContent EnricherContent FilterClaim CheckNormalizerCanonical Data ModelInterlude: Composed MessagingSynchronous (Web Services)Asynchronous (MSMQ)Asynchronous (TIBCO)Messaging EndpointsMessaging GatewayMessaging MapperTransactional ClientPolling ConsumerEvent-Driven ConsumerCompeting ConsumersMessage DispatcherSelective ConsumerDurable SubscriberIdempotent ReceiverService ActivatorSystem ManagementControl BusDetourWire TapMessage HistoryMessage StoreSmart ProxyTest MessageChannel PurgerInterlude: Systems Management ExampleInstrumenting Loan BrokerIntegration Patterns in PracticeCase Study: Bond Trading SystemConcluding RemarksEmerging StandardsAppendicesBibliographyRevision HistoryPublish-Subscribe ChannelMessaging Patterns » Messaging Channels\nContents⇐ PrevNext ⇒\n\n\nAn application is using Messaging to announce events.\nHow can the sender broadcast an event to all interested receivers?\nSend the event on a Publish-Subscribe Channel, which delivers a copy of a particular event to each receiver.A Publish-Subscribe Channel works like this: It has one input channel that splits into multiple output channels, one for each subscriber. When an event is published into the channel, the Publish-Subscribe Channel delivers a copy of the message to each of the output channels. Each output channel has only one subscriber, which is only allowed to consume a message once. In this way, each subscriber only gets the message once and consumed copies disappear from their channels.\nA Publish-Subscribe Channel can be a useful debugging tool. Even though a message is destined to only a single receiver, using a Publish-Subscribe Channel allows you to eavesdrop on a message channel without disturbing the existing message flow. Monitoring all traffic on a channel can be tremendously helpful when debugging messaging applications. It can also save you from inserting a ton of print statements into each application that participates in the messaging solution. Creating a program that listens for messages on all active channels and logs them to a file can realize many of the same benefits that a Message Store brings.\n...\nRead the entire pattern in the book Enterprise Integration PatternsExample: Google Cloud Pub/SubNEW\n    Google Cloud Pub/Sub offers both Competing Consumers and Publish-Subscribe Channel semantics, managed through topics (Publish-Subcribe) and subscriptions (Competing Consumers) as illustrated in this diagram: \n\n\n    Google Cloud Pub-Sub Concept Overview\n  \n    In this example, both Subscriber Y and  Subscriber Z each receive a copy of Message 3 as they are subscribing to the same Topic C, but through separate subscriptions.  Google Cloud Pub/Sub does not support wildcard subscriptions.\n\n    \n    Google provides client API libraries that make coding against the cloud service relatively simple. The client code has to authenticate first and create topics before messages can be published. Subscriptions are created on the fly.\n\n    \n    A stand-alone application can authenticate using private keys:\n\n    \n    Pubsub pubsub;\n    \nvoid createClient(String private_key_file, String email) throws IOException, GeneralSecurityException {\n  HttpTransport transport = GoogleNetHttpTransport.newTrustedTransport();\n  GoogleCredential credential = new GoogleCredential.Builder()\n      .setTransport(transport)\n      .setJsonFactory(JSON_FACTORY)\n      .setServiceAccountScopes(PubsubScopes.all())\n      .setServiceAccountId(email)\n      .setServiceAccountPrivateKeyFromP12File(new File(private_key_file))\n      .build();\n    pubsub = new Pubsub.Builder(transport, JSON_FACTORY, credential)\n      .setApplicationName(\"eaipubsub\")\n      .build();\n}\n\n  using the PubSub instance, you can create a new topic if it doesn't already exist:\n\n  \n  Topic createTopic(String topicName) throws IOException {\n  String topic = getTopic(topicName); // adds project name and resource type\n  Pubsub.Projects.Topics topics = pubsub.projects().topics();\n  ListTopicsResponse list = topics.list(project).execute();\n  if (list.getTopics() == null || !list.getTopics().contains(new Topic().setName(topic))) {\n      return topics.create(topic, new Topic()).execute();\n  } else {\n      return new Topic().setName(topic);\n  }\n}\n\n\nNow the code is ready to publish a message to the topic, returning the published message IDs:\n\n\n  List<String> publishMessage(String topicName, String data) throws IOException {\n  List<PubsubMessage> messages = Lists.newArrayList();\n  messages.add(new PubsubMessage().encodeData(data.getBytes(\"UTF-8\")));\n  PublishRequest publishRequest = new PublishRequest().setMessages(messages);\n  PublishResponse publishResponse = pubsub.projects().topics()\n      .publish(getTopic(topicName), publishRequest)\n      .execute();\n  return publishResponse.getMessageIds();\n}\n\nSubscriptions are identified by a name and a topic so multiple subscribers can compete for messages off the same subscription or create individual subscriptions for the same topic. If a subscription already exists, the underlying REST API throws an exception, which we can simply ignore.\n\n\nSubscription subscribeTopic(String subscriptionName, String topicName) throws IOException {\n  String sub = getSubscription(subscriptionName);  // adds project name and resource type\n  Subscription subscription = new Subscription()\n    .setName(sub)\n    .setAckDeadlineSeconds(15)\n    .setTopic(getTopic(topicName));\n  try {\n    return pubsub.projects().subscriptions().create(sub, subscription).execute();\n  } catch (GoogleJsonResponseException e) {\n    if (e.getStatusCode() == HttpURLConnection.HTTP_CONFLICT) {\n        return subscription;\n    } else {\n        throw e;\n    }\n  }\n}\n  \n  Now everything is in place to pull messages off the subscription. The code is a bit verbose because it has to navigate collections that allow receiving multiple messages at once. It also has to convert the payload back into a String for this simple demo implementation:\n\n  \n  List<String> pullMessage(Subscription subscription, int maxMessages, boolean doAck) throws IOException {\n  PullRequest pullRequest = new PullRequest()\n          .setReturnImmediately(true)\n          .setMaxMessages(maxMessages);\n  PullResponse response = pubsub.projects().subscriptions().pull(subscription.getName(), pullRequest).execute();\n  List<ReceivedMessage> messages = response.getReceivedMessages();\n  List<String> ackIds = Lists.newArrayList();\n  List<String> data = Lists.newArrayList();\n  if (messages != null) {\n      for (ReceivedMessage receivedMessage : messages) {\n          PubsubMessage message = receivedMessage.getMessage();\n          if (message != null) {\n              byte[] bytes = message.decodeData();\n              if (bytes != null) {\n                  data.add(new String(bytes, \"UTF-8\"));\n              }\n          }\n          ackIds.add(receivedMessage.getAckId());\n      }\n      if (doAck) {\n          AcknowledgeRequest ackRequest = new AcknowledgeRequest().setAckIds(ackIds);\n          pubsub.projects().subscriptions().acknowledge(subscription.getName(), ackRequest).execute();\n      }\n  }\n  return data;\n}\n  \n  Find the source for this code snippet on Github.\n\n  \n  Related patterns: Competing Consumers, Durable Subscriber, Event Message, Message, Message Channel, Message Store, Messaging, JMS Publish/Subscribe Example, Point-to-Point Channel, Request-ReplyFurther reading: Free Gift with Subscription (Pattern)Pub-Sub and Related Topics\n  Integration Pattern Language\n  \n    Message Construct.\n    Message\n    Command Message\n    Document Message\n    Event Message\n    Request-Reply\n    Return Address\n    Correlation Identifier\n    Message Sequence\n    Message Expiration\n    Format Indicator\n\n    Message Routing\n    Pipes-and-Filters\n    Message Router\n    Content-based Router\n    Message Filter\n    Dynamic Router\n    Recipient List\n    Splitter\n\n    Aggregator\n    Resequencer\n    Composed Msg. Processor\n    Scatter-Gather\n    Routing Slip\n    Process Manager\n    Message Broker\n\n    MessageTransformation\n    Message Translator\n    Envelope Wrapper\n    Content Enricher\n    Content Filter\n    Claim Check\n    Normalizer\n    Canonical Data Model\n\n    Messaging Endpoints\n    Message Endpoint\n    Messaging Gateway\n    Messaging Mapper\n    Transactional Client\n    Polling Consumer\n    Event-driven Consumer\n\n    Competing Consumers\n    Message Dispatcher\n    Selective Consumer\n    Durable Subscriber\n    Idempotent Receiver\n    Service Activator\n\n    Messaging Channels\n    Message Channel\n    Point-to-Point Channel\n    Publish-Subscr. Channel\n    Datatype Channel\n    Invalid Message Channel\n    Dead Letter Channel\n    Guaranteed Delivery\n    Channel Adapter\n    Messaging Bridge\n    Message Bus\n\n    Systems Mgmt.\n    Control Bus\n    Detour\n    Wire Tap\n    Message History\n    Message Store\n    Smart Proxy\n    Test Message\n    Channel Purger\n\n    \n  \n» Read the latest in My Blog» Get more insights from My Articles» See me live in my Upcoming TalksYou can reuse the following elements under the Creative Commons Attribution license: pattern icon, pattern name, problem and solution statements (in bold), and the sketch. Other portions are protected by copyright.Enterprise Integration PatternsThe de-facto language for designing asynchronous, distributed systems. Over 100,000 copies sold.The Software Architect Elevator\n       Rethink the role of architects as a connecting element across organizational layers. Acquire the technical, communication, and organizational skills to succeed in this new role.Cloud Strategy\n       Make your cloud migration a success by translating high-level goals into conscious decisions with well-understood trade-offs.Platform Strategy\n      Platforms can boost innovation through harmonization, but they aren't easy to build. Learn from over a decade of designing and rolling out IT platforms.© 2003, 2023  • Bobby Woolf • All rights reserved."
+    }
+  },
+  "block": {
+    "version": "1",
+    "dcrn": "Block::L1::AtRest",
+    "header": {
+      "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+      "block_id": "66349409",
+      "level": 1,
+      "timestamp": "1763985265",
+      "prev_id": "66349403",
+      "prev_proof": "MEQCIBMPgDHktFmQ5JJbwGUQ6g32MACTZUVeMOLxsbLFcNOaAiB3DOMwQ4k0CSw+oXqJWh1uGAKrjrR3EH1TjAcgpbHf4w=="
+    },
+    "transactions": [
+      {
+        "version": "2",
+        "dcrn": "Transaction::L1::Stripped",
+        "header": {
+          "txn_type": "url",
+          "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+          "txn_id": "3036bfda-6a32-4ebf-acad-408171d90c53",
+          "block_id": "66349409",
+          "timestamp": "1763985263",
+          "tag": "",
+          "invoker": ""
+        },
+        "proof": {
+          "full": "RgDUsIW7AURo3m80hpk23PylkUE2nRzpYm642T7G89k=",
+          "stripped": "MEQCIAfc/YwfI9yJ2px0cHHSOYRgism4WzDNXFdd4FIcIy5hAiBAXOalKYMSh76X+UEsu0fpFR3dH/9I9Zdhzgm1xgL+GA=="
+        }
+      }
+    ],
+    "proof": {
+      "scheme": "trust",
+      "proof": "MEUCIQDCJW1bxipT5IVndC0bSEdgTqiMMFPROwUB4ldDVt18EAIgTKMhc5bSpOdT0rhukw21z4AAeEiU9KLBphYQwn5vKpQ="
+    }
+  },
+  "verifications": {
+    "L2": [],
+    "L3": [],
+    "L4": [],
+    "L5": []
+  }
+}

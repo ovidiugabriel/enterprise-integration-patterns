@@ -1,0 +1,98 @@
+{
+  "summary": {
+    "appliedTime": 0,
+    "timestamp": "1763986378",
+    "transactionType": "url",
+    "transactionId": "e129c957-7d86-45a5-ac71-54741e9e27b7",
+    "securedBy": {
+      "networks": [],
+      "value": null
+    },
+    "hashPower": {
+      "combined": {
+        "value": null,
+        "units": ""
+      },
+      "networks": []
+    },
+    "verifications": [
+      {
+        "L1": 1
+      },
+      {
+        "L2": 0
+      },
+      {
+        "L3": 0
+      },
+      {
+        "L4": 0
+      },
+      {
+        "L5": 0
+      }
+    ]
+  },
+  "transaction": {
+    "dcrn": "Transaction::L1::FullTransaction",
+    "proof": {
+      "full": "YFRbyJfT9AJRTb9dwUeLxUoDxFGmkyMkXtyZYFH0ZBk=",
+      "stripped": "MEUCIQDKg+Tk6DLT+J8Xxa1qvqlzvemOlz9JHaCajfJnQBzcNAIgeyDlhms2AQaub53HQmkVOACAqnT9UL8q0IBfvk9CZyc="
+    },
+    "header": {
+      "tag": "",
+      "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+      "txn_id": "e129c957-7d86-45a5-ac71-54741e9e27b7",
+      "invoker": "",
+      "block_id": "66349632",
+      "txn_type": "url",
+      "timestamp": "1763986378"
+    },
+    "version": "2",
+    "payload": {
+      "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/BroadcastAggregate.html",
+      "page": "\nMessaging PatternsHOME PATTERNS RAMBLINGS ARTICLES TALKS DOWNLOAD BOOKS CONTACTMessaging PatternsTable of ContentsPrefaceIntroductionSolving Integration Problems using PatternsIntegration StylesFile TransferShared DatabaseRemote Procedure InvocationMessagingMessaging SystemsMessage ChannelMessagePipes and FiltersMessage RouterMessage TranslatorMessage EndpointMessaging ChannelsPoint-to-Point ChannelPublish-Subscribe ChannelDatatype ChannelInvalid Message ChannelDead Letter ChannelGuaranteed DeliveryChannel AdapterMessaging BridgeMessage BusMessage ConstructionCommand MessageDocument MessageEvent MessageRequest-ReplyReturn AddressCorrelation IdentifierMessage SequenceMessage ExpirationFormat IndicatorInterlude: Simple MessagingJMS Request/Reply Example.NET Request/Reply ExampleJMS Publish/Subscribe ExampleMessage RoutingContent-Based RouterMessage FilterDynamic RouterRecipient ListSplitterAggregatorResequencerComposed Msg. ProcessorScatter-GatherRouting SlipProcess ManagerMessage BrokerMessage TransformationEnvelope WrapperContent EnricherContent FilterClaim CheckNormalizerCanonical Data ModelInterlude: Composed MessagingSynchronous (Web Services)Asynchronous (MSMQ)Asynchronous (TIBCO)Messaging EndpointsMessaging GatewayMessaging MapperTransactional ClientPolling ConsumerEvent-Driven ConsumerCompeting ConsumersMessage DispatcherSelective ConsumerDurable SubscriberIdempotent ReceiverService ActivatorSystem ManagementControl BusDetourWire TapMessage HistoryMessage StoreSmart ProxyTest MessageChannel PurgerInterlude: Systems Management ExampleInstrumenting Loan BrokerIntegration Patterns in PracticeCase Study: Bond Trading SystemConcluding RemarksEmerging StandardsAppendicesBibliographyRevision HistoryScatter-GatherMessaging Patterns » Message Routing\nContents⇐ PrevNext ⇒\n\n\n\nIn the order processing example introduced in the previous patterns , each order item that is not currently in stock could be supplied by one of multiple external suppliers.  However, the suppliers may or may not have the respective item in stock themselves, they may charge a different price and may be able to supply the part by a different date.  To fill the order in the best way possible, we should request quotes from all suppliers and decide which one provides us with the best term for the requested item.\n    \n\n        How do you maintain the overall message flow when a message needs to be sent to multiple recipients, each of which may send a reply?\n    \n\tUse a Scatter-Gather that broadcasts a message to multiple recipients and re-aggregates the responses back into a single messageThe Scatter-Gather routes a request message to the a number of recipients. It then uses an Aggregator to collect the responses and distill them into a single response message. \nThere are two variants of the Scatter-Gather that use different mechanisms to send the request messages to the intended recipients:\n\n\n        Distribution via a Recipient List allows the Scatter-Gather to control the list of recipients but requires the Scatter-Gather to be aware of each recipient's message channel.\n        Auction-style Scatter-Gathers use a Publish-Subscribe Channel to broadcast the request to any interested participant. This option allows the Scatter-Gather to use a single channel but at the same time relinquishes control.\n    ...\nRead the entire pattern in the book Enterprise Integration PatternsExample: Serverless Loan Broker on AWSNEW\n    The serverless Loan Broker example includes a Scatter-Gather that routes requests for a loan quote to interested banks and selects the best offer from the incoming responses. The example implements both a a Recipient List using AWS Step Functions' Map state (see Part 2) and a Publish-Subscribe Channel using the Amazon Simple Queuing Service (SQS) (see Part 3).\n\nExample: Mulesoft ESBNEW\n  Mulesoft's enterprise service bus includes a Scatter-Gather construct, described as Scatter-Gather Router and can be configured using the scatter-gather element.\n\n  \n  Although each route is independently executed, the Scatter-Gather Router configures a pre-defined number of paths, so it doesn't broadcast to an unknown number of recipients. Knowing all recipients makes the completeness condition of  \"Wait for all\" (see Aggregator) a natural choice. Route errors propagate to the Scatter-Gather, which in turn flags an error, passing on any results that were successfully passed by the individual routes. The aggregation strategy is concatenation, turning single variable values into a list of all route results.\n\nExample: Azure Durable Functions (Fan out/fan in)NEW\n  Durable functions, which are used to orchestrate serverless Azure Functions, make it easy to implement Scatter-Gather, following the Fan out/fan in  construct. which is supported by the WhenAll method, which waits for all functions to execute:\n\n  Fan out/fan in with Azure Durable Functionsdef orchestrator_function(context: df.DurableOrchestrationContext):\n    work_batch = yield context.call_activity(\"GetVendors\", None)\n    parallel_tasks = [ context.call_activity(\"Vendor\", b) for b in work_batch ]\n    outputs = yield context.task_all(parallel_tasks)\n    total = sum(outputs)\n  \n  The number of recipients can be calculated at run-time, and the completeness condition can support a variety of strategies, including \"Wait for all\" (Task.WhenAll), \"First Best\" (Task.WhenAny), or \"Fixed Timeout\"  (Task.WaitAll).\n\nRelated patterns: Aggregator, Introduction to Composed Messaging Examples, Asynchronous Implementation with MSMQ, Asynchronous Implementation with TIBCO ActiveEnterprise, Composed Message Processor, Publish-Subscribe Channel, Recipient List, Return Address, Splitter\n  Integration Pattern Language\n  \n    Message Construct.\n    Message\n    Command Message\n    Document Message\n    Event Message\n    Request-Reply\n    Return Address\n    Correlation Identifier\n    Message Sequence\n    Message Expiration\n    Format Indicator\n\n    Message Routing\n    Pipes-and-Filters\n    Message Router\n    Content-based Router\n    Message Filter\n    Dynamic Router\n    Recipient List\n    Splitter\n\n    Aggregator\n    Resequencer\n    Composed Msg. Processor\n    Scatter-Gather\n    Routing Slip\n    Process Manager\n    Message Broker\n\n    MessageTransformation\n    Message Translator\n    Envelope Wrapper\n    Content Enricher\n    Content Filter\n    Claim Check\n    Normalizer\n    Canonical Data Model\n\n    Messaging Endpoints\n    Message Endpoint\n    Messaging Gateway\n    Messaging Mapper\n    Transactional Client\n    Polling Consumer\n    Event-driven Consumer\n\n    Competing Consumers\n    Message Dispatcher\n    Selective Consumer\n    Durable Subscriber\n    Idempotent Receiver\n    Service Activator\n\n    Messaging Channels\n    Message Channel\n    Point-to-Point Channel\n    Publish-Subscr. Channel\n    Datatype Channel\n    Invalid Message Channel\n    Dead Letter Channel\n    Guaranteed Delivery\n    Channel Adapter\n    Messaging Bridge\n    Message Bus\n\n    Systems Mgmt.\n    Control Bus\n    Detour\n    Wire Tap\n    Message History\n    Message Store\n    Smart Proxy\n    Test Message\n    Channel Purger\n\n    \n  \n» Read the latest in My Blog» Get more insights from My Articles» See me live in my Upcoming TalksYou can reuse the following elements under the Creative Commons Attribution license: pattern icon, pattern name, problem and solution statements (in bold), and the sketch. Other portions are protected by copyright.Enterprise Integration PatternsThe de-facto language for designing asynchronous, distributed systems. Over 100,000 copies sold.The Software Architect Elevator\n       Rethink the role of architects as a connecting element across organizational layers. Acquire the technical, communication, and organizational skills to succeed in this new role.Cloud Strategy\n       Make your cloud migration a success by translating high-level goals into conscious decisions with well-understood trade-offs.Platform Strategy\n      Platforms can boost innovation through harmonization, but they aren't easy to build. Learn from over a decade of designing and rolling out IT platforms.© 2003, 2023  • Bobby Woolf • All rights reserved."
+    }
+  },
+  "block": {
+    "version": "1",
+    "dcrn": "Block::L1::AtRest",
+    "header": {
+      "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+      "block_id": "66349632",
+      "level": 1,
+      "timestamp": "1763986380",
+      "prev_id": "66349625",
+      "prev_proof": "MEUCIQDRAXDJZdGdwKiJMiJBjLG1J4D+aYC0XurODAmIfHeOdgIgN2t9AJ4aLkUQrYbTyODXJxizh1Pq5t3jWaOGEIbZpvY="
+    },
+    "transactions": [
+      {
+        "version": "2",
+        "dcrn": "Transaction::L1::Stripped",
+        "header": {
+          "txn_type": "url",
+          "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+          "txn_id": "e129c957-7d86-45a5-ac71-54741e9e27b7",
+          "block_id": "66349632",
+          "timestamp": "1763986378",
+          "tag": "",
+          "invoker": ""
+        },
+        "proof": {
+          "full": "YFRbyJfT9AJRTb9dwUeLxUoDxFGmkyMkXtyZYFH0ZBk=",
+          "stripped": "MEUCIQDKg+Tk6DLT+J8Xxa1qvqlzvemOlz9JHaCajfJnQBzcNAIgeyDlhms2AQaub53HQmkVOACAqnT9UL8q0IBfvk9CZyc="
+        }
+      }
+    ],
+    "proof": {
+      "scheme": "trust",
+      "proof": "MEQCICxgQOcz7tk8l6AZ8hcvh6HyKLozLxH2dSdAhyxEOUR3AiAqWzWJJ3Md2dQd8IwUBYyU9D0Q8nxmO3VrSTuL+0npOA=="
+    }
+  },
+  "verifications": {
+    "L2": [],
+    "L3": [],
+    "L4": [],
+    "L5": []
+  }
+}

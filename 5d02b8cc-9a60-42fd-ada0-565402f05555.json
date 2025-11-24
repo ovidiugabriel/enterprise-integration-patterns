@@ -1,0 +1,98 @@
+{
+  "summary": {
+    "appliedTime": 0,
+    "timestamp": "1763986072",
+    "transactionType": "url",
+    "transactionId": "5d02b8cc-9a60-42fd-ada0-565402f05555",
+    "securedBy": {
+      "networks": [],
+      "value": null
+    },
+    "hashPower": {
+      "combined": {
+        "value": null,
+        "units": ""
+      },
+      "networks": []
+    },
+    "verifications": [
+      {
+        "L1": 1
+      },
+      {
+        "L2": 0
+      },
+      {
+        "L3": 0
+      },
+      {
+        "L4": 0
+      },
+      {
+        "L5": 0
+      }
+    ]
+  },
+  "transaction": {
+    "dcrn": "Transaction::L1::FullTransaction",
+    "proof": {
+      "full": "0kqXHo591n6e8/nbLZCBGiGB561m6btoyHOOZcugVNI=",
+      "stripped": "MEUCIQDrs1bPb/XLvcvVl2kCy9/4+6HEVlChKuV4bymnaZcOpAIgLqdmoO/x41hoso8q65cucWQ/UPtC/v/GxnHiXbo46Ls="
+    },
+    "header": {
+      "tag": "",
+      "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+      "txn_id": "5d02b8cc-9a60-42fd-ada0-565402f05555",
+      "invoker": "",
+      "block_id": "66349571",
+      "txn_type": "url",
+      "timestamp": "1763986072"
+    },
+    "version": "2",
+    "payload": {
+      "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/ContentBasedRouter.html",
+      "page": "\nMessaging PatternsHOME PATTERNS RAMBLINGS ARTICLES TALKS DOWNLOAD BOOKS CONTACTMessaging PatternsTable of ContentsPrefaceIntroductionSolving Integration Problems using PatternsIntegration StylesFile TransferShared DatabaseRemote Procedure InvocationMessagingMessaging SystemsMessage ChannelMessagePipes and FiltersMessage RouterMessage TranslatorMessage EndpointMessaging ChannelsPoint-to-Point ChannelPublish-Subscribe ChannelDatatype ChannelInvalid Message ChannelDead Letter ChannelGuaranteed DeliveryChannel AdapterMessaging BridgeMessage BusMessage ConstructionCommand MessageDocument MessageEvent MessageRequest-ReplyReturn AddressCorrelation IdentifierMessage SequenceMessage ExpirationFormat IndicatorInterlude: Simple MessagingJMS Request/Reply Example.NET Request/Reply ExampleJMS Publish/Subscribe ExampleMessage RoutingContent-Based RouterMessage FilterDynamic RouterRecipient ListSplitterAggregatorResequencerComposed Msg. ProcessorScatter-GatherRouting SlipProcess ManagerMessage BrokerMessage TransformationEnvelope WrapperContent EnricherContent FilterClaim CheckNormalizerCanonical Data ModelInterlude: Composed MessagingSynchronous (Web Services)Asynchronous (MSMQ)Asynchronous (TIBCO)Messaging EndpointsMessaging GatewayMessaging MapperTransactional ClientPolling ConsumerEvent-Driven ConsumerCompeting ConsumersMessage DispatcherSelective ConsumerDurable SubscriberIdempotent ReceiverService ActivatorSystem ManagementControl BusDetourWire TapMessage HistoryMessage StoreSmart ProxyTest MessageChannel PurgerInterlude: Systems Management ExampleInstrumenting Loan BrokerIntegration Patterns in PracticeCase Study: Bond Trading SystemConcluding RemarksEmerging StandardsAppendicesBibliographyRevision HistoryContent-Based RouterMessaging Patterns » Message Routing\nContents⇐ PrevNext ⇒\n\n\n\n\tAssume that we are building an order processing system.  When an incoming order is received, we first validate the order and then verify that the ordered item is available in the warehouse.  This function is performed by the inventory system.  This sequence of processing steps is a perfect candidate for the Pipes and Filters style.  We create two filters, one for the validation step and one for the inventory system, and route the incoming messages through both filters. However, in many enterprise integration scenarios more than one inventory system exists with each system being able to handle only specific items. \n\n\n\tHow do we handle a situation where the implementation of a single logical function (e.g., inventory check) is spread across multiple physical systems? \n\t\n\n\tUse a Content-Based Router to route each message to the correct recipient based on message content.  \n\tThe Content-Based Router examines the message content and routes the message onto a different channel based on data contained in the message.  The routing can be based on a number of criteria such as existence of fields, specific field values etc.  When implementing a Content-Based Router, special caution should be taken to make the routing function easy to maintain as the router can become a point of frequent maintenance. In more sophisticated integration scenarios, the Content-Based Router can take on the form of a configurable rules engine that computes the destination channel based on a set of configurable rules.\n...\nRead the entire pattern in the book Enterprise Integration PatternsExample: Apache CamelNEW\n  \n  Many open source ESBs like Apache Camel have direct support for many Enterprise Integration Patterns, wither in a Java-based DSL or as configuration. For example, setting up a Content-Based Router in Camel is quite easy and idiomatic by using a RouteBuilder:\n\n  \n  RouteBuilder builder = new RouteBuilder() {\n  public void configure() {\n    errorHandler(deadLetterChannel(\"mock:error\"));\n\n    from(\"direct:in\")\n      .choice()\n        .when(header(\"type\").isEqualTo(\"widget\"))\n          .to(\"direct:widget\")\n        .when(header(\"type\").isEqualTo(\"gadget\"))\n          .to(\"direct:gadget\")\n        .otherwise()\n          .to(\"direct:other\");\n  }\n};\n  \n  Related patterns: Dynamic Router, Message Filter, Invalid Message Channel, Message Router, Pipes and Filters, Publish-Subscribe Channel, Routing Slip, Transactional Client\n  Integration Pattern Language\n  \n    Message Construct.\n    Message\n    Command Message\n    Document Message\n    Event Message\n    Request-Reply\n    Return Address\n    Correlation Identifier\n    Message Sequence\n    Message Expiration\n    Format Indicator\n\n    Message Routing\n    Pipes-and-Filters\n    Message Router\n    Content-based Router\n    Message Filter\n    Dynamic Router\n    Recipient List\n    Splitter\n\n    Aggregator\n    Resequencer\n    Composed Msg. Processor\n    Scatter-Gather\n    Routing Slip\n    Process Manager\n    Message Broker\n\n    MessageTransformation\n    Message Translator\n    Envelope Wrapper\n    Content Enricher\n    Content Filter\n    Claim Check\n    Normalizer\n    Canonical Data Model\n\n    Messaging Endpoints\n    Message Endpoint\n    Messaging Gateway\n    Messaging Mapper\n    Transactional Client\n    Polling Consumer\n    Event-driven Consumer\n\n    Competing Consumers\n    Message Dispatcher\n    Selective Consumer\n    Durable Subscriber\n    Idempotent Receiver\n    Service Activator\n\n    Messaging Channels\n    Message Channel\n    Point-to-Point Channel\n    Publish-Subscr. Channel\n    Datatype Channel\n    Invalid Message Channel\n    Dead Letter Channel\n    Guaranteed Delivery\n    Channel Adapter\n    Messaging Bridge\n    Message Bus\n\n    Systems Mgmt.\n    Control Bus\n    Detour\n    Wire Tap\n    Message History\n    Message Store\n    Smart Proxy\n    Test Message\n    Channel Purger\n\n    \n  \n» Read the latest in My Blog» Get more insights from My Articles» See me live in my Upcoming TalksYou can reuse the following elements under the Creative Commons Attribution license: pattern icon, pattern name, problem and solution statements (in bold), and the sketch. Other portions are protected by copyright.Enterprise Integration PatternsThe de-facto language for designing asynchronous, distributed systems. Over 100,000 copies sold.The Software Architect Elevator\n       Rethink the role of architects as a connecting element across organizational layers. Acquire the technical, communication, and organizational skills to succeed in this new role.Cloud Strategy\n       Make your cloud migration a success by translating high-level goals into conscious decisions with well-understood trade-offs.Platform Strategy\n      Platforms can boost innovation through harmonization, but they aren't easy to build. Learn from over a decade of designing and rolling out IT platforms.© 2003, 2023  • Bobby Woolf • All rights reserved."
+    }
+  },
+  "block": {
+    "version": "1",
+    "dcrn": "Block::L1::AtRest",
+    "header": {
+      "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+      "block_id": "66349571",
+      "level": 1,
+      "timestamp": "1763986075",
+      "prev_id": "66349565",
+      "prev_proof": "MEUCIQDZ+R2hAiE8kjqMAO0q1hM/ekqlw5IMRpGKR5X6eDJwcAIgcg8DHNzpk6tPMzEeoN+xVa6RiZIwhHkI3Qd7D0Hj3HE="
+    },
+    "transactions": [
+      {
+        "version": "2",
+        "dcrn": "Transaction::L1::Stripped",
+        "header": {
+          "txn_type": "url",
+          "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+          "txn_id": "5d02b8cc-9a60-42fd-ada0-565402f05555",
+          "block_id": "66349571",
+          "timestamp": "1763986072",
+          "tag": "",
+          "invoker": ""
+        },
+        "proof": {
+          "full": "0kqXHo591n6e8/nbLZCBGiGB561m6btoyHOOZcugVNI=",
+          "stripped": "MEUCIQDrs1bPb/XLvcvVl2kCy9/4+6HEVlChKuV4bymnaZcOpAIgLqdmoO/x41hoso8q65cucWQ/UPtC/v/GxnHiXbo46Ls="
+        }
+      }
+    ],
+    "proof": {
+      "scheme": "trust",
+      "proof": "MEUCIQC4Laxfdqa0emc2BoA+E8lAugeS98NH6sl/l43AikdLpQIgaGxAmd35AvIwLrj/04aavKpOFp9+4xdRWyPhfarvbRE="
+    }
+  },
+  "verifications": {
+    "L2": [],
+    "L3": [],
+    "L4": [],
+    "L5": []
+  }
+}

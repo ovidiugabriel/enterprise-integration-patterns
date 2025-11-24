@@ -1,0 +1,98 @@
+{
+  "summary": {
+    "appliedTime": 0,
+    "timestamp": "1763987974",
+    "transactionType": "url",
+    "transactionId": "02375ddf-0d7e-43ec-ac46-fcaf1a4f5680",
+    "securedBy": {
+      "networks": [],
+      "value": null
+    },
+    "hashPower": {
+      "combined": {
+        "value": null,
+        "units": ""
+      },
+      "networks": []
+    },
+    "verifications": [
+      {
+        "L1": 1
+      },
+      {
+        "L2": 0
+      },
+      {
+        "L3": 0
+      },
+      {
+        "L4": 0
+      },
+      {
+        "L5": 0
+      }
+    ]
+  },
+  "transaction": {
+    "dcrn": "Transaction::L1::FullTransaction",
+    "proof": {
+      "full": "MnmsHKh9xhja0EY20QXojVen5XzxBYDdGQTWZnydfnk=",
+      "stripped": "MEUCIQCyD3p4T5gCj+sokp5UIrGLToLbpiXwtMvyPWs5KdJotQIgEuLJwmOzbSTQ/nWWi5Wm0j8ED4f8uReHOFzoTj++BZQ="
+    },
+    "header": {
+      "tag": "",
+      "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+      "txn_id": "02375ddf-0d7e-43ec-ac46-fcaf1a4f5680",
+      "invoker": "",
+      "block_id": "66349951",
+      "txn_type": "url",
+      "timestamp": "1763987974"
+    },
+    "version": "2",
+    "payload": {
+      "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/history.html",
+      "page": "\nMessaging PatternsHOME PATTERNS RAMBLINGS ARTICLES TALKS DOWNLOAD BOOKS CONTACT\nMessaging PatternsTable of ContentsPrefaceIntroductionSolving Integration Problems using PatternsIntegration StylesFile TransferShared DatabaseRemote Procedure InvocationMessagingMessaging SystemsMessage ChannelMessagePipes and FiltersMessage RouterMessage TranslatorMessage EndpointMessaging ChannelsPoint-to-Point ChannelPublish-Subscribe ChannelDatatype ChannelInvalid Message ChannelDead Letter ChannelGuaranteed DeliveryChannel AdapterMessaging BridgeMessage BusMessage ConstructionCommand MessageDocument MessageEvent MessageRequest-ReplyReturn AddressCorrelation IdentifierMessage SequenceMessage ExpirationFormat IndicatorInterlude: Simple MessagingJMS Request/Reply Example.NET Request/Reply ExampleJMS Publish/Subscribe ExampleMessage RoutingContent-Based RouterMessage FilterDynamic RouterRecipient ListSplitterAggregatorResequencerComposed Msg. ProcessorScatter-GatherRouting SlipProcess ManagerMessage BrokerMessage TransformationEnvelope WrapperContent EnricherContent FilterClaim CheckNormalizerCanonical Data ModelInterlude: Composed MessagingSynchronous (Web Services)Asynchronous (MSMQ)Asynchronous (TIBCO)Messaging EndpointsMessaging GatewayMessaging MapperTransactional ClientPolling ConsumerEvent-Driven ConsumerCompeting ConsumersMessage DispatcherSelective ConsumerDurable SubscriberIdempotent ReceiverService ActivatorSystem ManagementControl BusDetourWire TapMessage HistoryMessage StoreSmart ProxyTest MessageChannel PurgerInterlude: Systems Management ExampleInstrumenting Loan BrokerIntegration Patterns in PracticeCase Study: Bond Trading SystemConcluding RemarksEmerging StandardsAppendicesBibliographyRevision HistoryRevision HistoryMessaging Patterns » Appendices\nContents⇐ PrevOctober 2003\n\tThe book is out in the stores now, so I have to take the full pattern content off the site. I will keep the catalog of all patterns, but each pattern will be shortened, essentially to context, problem, solution and the picture. This way we can continue to use the site as a reference for the pattern language without getting into trouble with the publisher.\n\n\tJuly 2003\n\tLots of edits and additions. I added a new introductory chapter with a longer design example (Solving Integration Problems using Patterns). We also have a TIBCO implementation for the Loan Broker example (Asynchronous Implementation with TIBCO ActiveEnterprise) and show how to instrument the MSMQ version of the example (Loan Broker System Management). Plus tons of edits, more examples, more pictures.\nJune 2003\n\tLots of activity. Bobby added Request-Reply to the Message Construction section and I added Wire Tap, Detour and Smart Proxy to the System Management section. Also major updates to the Channel Adapter.\n\n\tI added the Message Broker pattern as an architectural pattern for message routing.\n\n\tMay 2003\n\tMajor edits over the routing patterns: Message Router. Renamed Routing Table to Routing Slip -- the old named clashed with common usage in the networking world. Also, I added the Dynamic Router.\n\n\tBobby made a pass over the endpoint patterns and rewrote the introduction into this chapter (Introduction to Messaging Endpoints).\n\nI am in the process of incorporating feedback into the Message Routing chapter. I added a better comparison between the patterns to the Introduction to Message Routing.  I also renamed the \"Distribution with Aggregate Response\" into Composed Message Processor -- the name was way too long.\n\nI added a MSMQ implementation in C# for the composed messaging example (Asynchronous Implementation with MSMQ) It's fairly comprehensive and demonstrates the implementation of a number of patterns in a real application. \n\nBobby added the Messaging Bridge and reworked some of the channel patterns. \n\nI added a MSMQ example in C# to the Resequencer. Most of the routing and transformation patterns now have real code examples.\n\nI also added the Introduction to Composed Messaging Examples to be followed by three comprehensive code examples: Java / Apache AXIS, MSMQ and TIBCO pub-sub.\n\n\tApr 2003\nI rewrote the Message History so that the primary motivation is debugging and analyzing the system. Avoiding circular references is a side benefit of the solution.\n\nI felt that the section on message Transformation could use a few more patterns. I added the Normalizer. I also added some more detail to the Channel Purger. I also made an editing pass over the Introduction to System Management patterns, including renaming the EnvelopeWrapper to Envelope Wrapper.\n\nI finally finished the Process Manager. Sean Neville contributed a nice section on Emerging Standards and Futures in Enterprise Integration.\n\nWe added intro sections to the individual chapters to introduce the patterns and to explain how they relate to each other.\n\nBobby merged the Messaging Integration and Messaging patterns. We also added additional Web Services references  to underline the relevance of these patterns to Web Services solutions.\n\n\tMar 2003\nI added the Channel Purger pattern.\n\nI added pictures to the Integration Styles patterns. Bobby added a JMS and a .Net example for basic messaging: JMS Request/Reply Example and .NET Request/Reply Example. Also, we now have pictures in all patterns.\n\nWe rearranged the patterns in the site to make it easier to read them from front to back. Now all the 'root patterns', mostly the first pattern of each chapter are collected in a new section labeled 'Messaging Systems'.\n\nI made a pass through the Transformation Patterns, adding an XSL example to the Message Translator. I also added a reference to WS-Routing to the Routing Slip pattern.\n\nI added the Idempotent Receiver. Bobby made a number of edits to the Channel Patterns. I am currently making edits to the transformation patterns. I removed the dandling section on Structural Transformation patterns. I have a number of good ideas in this area, but it simply out of scope for now.\n\n\tFeb 2003\nI added Martin's 'Integration Style' patterns. Still missing pictures, but coming soon... This brings the total to 61 patterns.\n\nWe integrated Bobby's Channel Patterns, Message Patterns and Endpoint Patterns.  We have over 55 patterns now!  We will slow down our search for new patterns and focus on adding more pictures, more detail and examples to the patterns we have.\n\t\n\tJan 2003\nI keep on finding new patterns. I just added the Messaging Mapper.  Accordingly, I renamed the BidHelper class in the Aggregator code sample into BidMapper.\n\n\tDec 2002\nI created a new section at the bottom of each pattern page listing all related patterns .  The section contains links to all patterns that are mentioned anywhere in the pattern description.  If a pattern name displays here without a link it indicates that the pattern has not been developed yet. I wanted to save everybody the 'under construction' pages...\n\nI made a complete editing pass over all of the routing patterns.  Recipient List received a new icon and was moved up closer to Message Filter and Content-Based Router. I added a placeholder for the Process Manager pattern.\n\nI added the Resequencer pattern.\n\t\nI updated the Aggregator code sample to implement the MessageListener interface. I also added class and sequence diagrams.\n\nMy site was cross-linked from TheServerSide.  770 unique visitors in a day!  The site has received over 12000 unique visitors so far.\n\nI think I finally got a handle on the font sizes on the site. They now display consistently on both IE 5.x and NS 4.x and are resizable. I hope this will resolve any readability problems. I guess I really am an enterprise architect and not a Web designer... \n\t\n\tOct 2002\nI Modified my stylesheet to make the text more readable on Netscape's browser.  Sorry for the inconvenience.\n\nAdded a JMS example to Aggregator.\n\n Reversed Content Filter and Claim Check to improve flow. Rename Store in Library to Claim Check.  Changed icon and expanded description of Claim Check.\n\nAdded the Message Filter.  Renamed Sequencer to Splitter since the sequence is not relevant.  The Sequencer is simply a special case of the Splitter.  Also, changed the icons for Splitter and Aggregator.  Renamed Broadcast with Aggregate Response to (much shorter) Scatter-Gather. \n\n\t\tI added a reference to CSP (Communicating Sequential Processes) to Pipes and Filters. Reworded the problem statement.\n\n\t\tI added Message Router as the root to all routing patterns.\n\n\t\tI finally incorporated most of the feedback from PLoP 2002. Thanks again to all my reviewers.\n\n\tSept 2002\n\t\tI added the Message Translator and moved most of the material from the intro into structural transformations into this pattern.\n\n\t\tI regrouped the patterns and added placeholders for Kyle's and Bobby's patterns. \n\n\t\tI presented the paper at the PLoP 2002 Conference. I got a number of excellent comments that I will incorporate over the next weeks.\n\n\n\t\tStarted working on structural transformation patterns.\n\n\n\t\tI am getting about 100 visits a day. I add a fancier table of contents and a 'Quick Reference'\n\n\n\tAug 2002\nThe site goes life. I convert my original Word document into XML files and create XSL transformations to render the HTML page.\n\n\t\n  Integration Pattern Language\n  \n    Message Construct.\n    Message\n    Command Message\n    Document Message\n    Event Message\n    Request-Reply\n    Return Address\n    Correlation Identifier\n    Message Sequence\n    Message Expiration\n    Format Indicator\n\n    Message Routing\n    Pipes-and-Filters\n    Message Router\n    Content-based Router\n    Message Filter\n    Dynamic Router\n    Recipient List\n    Splitter\n\n    Aggregator\n    Resequencer\n    Composed Msg. Processor\n    Scatter-Gather\n    Routing Slip\n    Process Manager\n    Message Broker\n\n    MessageTransformation\n    Message Translator\n    Envelope Wrapper\n    Content Enricher\n    Content Filter\n    Claim Check\n    Normalizer\n    Canonical Data Model\n\n    Messaging Endpoints\n    Message Endpoint\n    Messaging Gateway\n    Messaging Mapper\n    Transactional Client\n    Polling Consumer\n    Event-driven Consumer\n\n    Competing Consumers\n    Message Dispatcher\n    Selective Consumer\n    Durable Subscriber\n    Idempotent Receiver\n    Service Activator\n\n    Messaging Channels\n    Message Channel\n    Point-to-Point Channel\n    Publish-Subscr. Channel\n    Datatype Channel\n    Invalid Message Channel\n    Dead Letter Channel\n    Guaranteed Delivery\n    Channel Adapter\n    Messaging Bridge\n    Message Bus\n\n    Systems Mgmt.\n    Control Bus\n    Detour\n    Wire Tap\n    Message History\n    Message Store\n    Smart Proxy\n    Test Message\n    Channel Purger\n\n    \n  \n» Read the latest in My Blog» Get more insights from My Articles» See me live in my Upcoming TalksEnterprise Integration PatternsThe de-facto language for designing asynchronous, distributed systems. Over 100,000 copies sold.The Software Architect Elevator\n       Rethink the role of architects as a connecting element across organizational layers. Acquire the technical, communication, and organizational skills to succeed in this new role.Cloud Strategy\n       Make your cloud migration a success by translating high-level goals into conscious decisions with well-understood trade-offs.Platform Strategy\n      Platforms can boost innovation through harmonization, but they aren't easy to build. Learn from over a decade of designing and rolling out IT platforms.© 2003, 2023  • Bobby Woolf • All rights reserved."
+    }
+  },
+  "block": {
+    "version": "1",
+    "dcrn": "Block::L1::AtRest",
+    "header": {
+      "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+      "block_id": "66349951",
+      "level": 1,
+      "timestamp": "1763987975",
+      "prev_id": "66349947",
+      "prev_proof": "MEQCIGdPwtbcJkKPYmDSWVn2w0ArMKRwrEZvAeILzEYWN7N3AiATe+kRG71Pt/Nx1f9VWSG3rSuGVLEqslD/k2IYApse7g=="
+    },
+    "transactions": [
+      {
+        "version": "2",
+        "dcrn": "Transaction::L1::Stripped",
+        "header": {
+          "txn_type": "url",
+          "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+          "txn_id": "02375ddf-0d7e-43ec-ac46-fcaf1a4f5680",
+          "block_id": "66349951",
+          "timestamp": "1763987974",
+          "tag": "",
+          "invoker": ""
+        },
+        "proof": {
+          "full": "MnmsHKh9xhja0EY20QXojVen5XzxBYDdGQTWZnydfnk=",
+          "stripped": "MEUCIQCyD3p4T5gCj+sokp5UIrGLToLbpiXwtMvyPWs5KdJotQIgEuLJwmOzbSTQ/nWWi5Wm0j8ED4f8uReHOFzoTj++BZQ="
+        }
+      }
+    ],
+    "proof": {
+      "scheme": "trust",
+      "proof": "MEUCIQCN6aW6FEUgia8lmXHPgek2ZIwkiqF0YSI6nQyqYUCV4AIgT16GB4wqwN3XQfJzHood0DmSwMBNQG5PlNjUCCCQUuo="
+    }
+  },
+  "verifications": {
+    "L2": [],
+    "L3": [],
+    "L4": [],
+    "L5": []
+  }
+}

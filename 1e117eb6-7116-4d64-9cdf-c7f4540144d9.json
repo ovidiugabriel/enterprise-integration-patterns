@@ -1,0 +1,98 @@
+{
+  "summary": {
+    "appliedTime": 0,
+    "timestamp": "1763985910",
+    "transactionType": "url",
+    "transactionId": "1e117eb6-7116-4d64-9cdf-c7f4540144d9",
+    "securedBy": {
+      "networks": [],
+      "value": null
+    },
+    "hashPower": {
+      "combined": {
+        "value": null,
+        "units": ""
+      },
+      "networks": []
+    },
+    "verifications": [
+      {
+        "L1": 1
+      },
+      {
+        "L2": 0
+      },
+      {
+        "L3": 0
+      },
+      {
+        "L4": 0
+      },
+      {
+        "L5": 0
+      }
+    ]
+  },
+  "transaction": {
+    "dcrn": "Transaction::L1::FullTransaction",
+    "proof": {
+      "full": "akhpz6qfVxT0VkKJYcnNxmVR82gMz8sqNMBSgaW7HVo=",
+      "stripped": "MEQCICitA8hSLldbXHnTD9JCvb0Fz8hJCtaqWnBZHnjkgGVvAiA4N5lyTHp061p3fbG8nC1xAq/e7FrT+ypch1bLt/DV6A=="
+    },
+    "header": {
+      "tag": "",
+      "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+      "txn_id": "1e117eb6-7116-4d64-9cdf-c7f4540144d9",
+      "invoker": "",
+      "block_id": "66349539",
+      "txn_type": "url",
+      "timestamp": "1763985910"
+    },
+    "version": "2",
+    "payload": {
+      "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/SimpleMessagingIntro.html",
+      "page": "\nMessaging PatternsHOME PATTERNS RAMBLINGS ARTICLES TALKS DOWNLOAD BOOKS CONTACT\nMessaging PatternsTable of ContentsPrefaceIntroductionSolving Integration Problems using PatternsIntegration StylesFile TransferShared DatabaseRemote Procedure InvocationMessagingMessaging SystemsMessage ChannelMessagePipes and FiltersMessage RouterMessage TranslatorMessage EndpointMessaging ChannelsPoint-to-Point ChannelPublish-Subscribe ChannelDatatype ChannelInvalid Message ChannelDead Letter ChannelGuaranteed DeliveryChannel AdapterMessaging BridgeMessage BusMessage ConstructionCommand MessageDocument MessageEvent MessageRequest-ReplyReturn AddressCorrelation IdentifierMessage SequenceMessage ExpirationFormat IndicatorInterlude: Simple MessagingJMS Request/Reply Example.NET Request/Reply ExampleJMS Publish/Subscribe ExampleMessage RoutingContent-Based RouterMessage FilterDynamic RouterRecipient ListSplitterAggregatorResequencerComposed Msg. ProcessorScatter-GatherRouting SlipProcess ManagerMessage BrokerMessage TransformationEnvelope WrapperContent EnricherContent FilterClaim CheckNormalizerCanonical Data ModelInterlude: Composed MessagingSynchronous (Web Services)Asynchronous (MSMQ)Asynchronous (TIBCO)Messaging EndpointsMessaging GatewayMessaging MapperTransactional ClientPolling ConsumerEvent-Driven ConsumerCompeting ConsumersMessage DispatcherSelective ConsumerDurable SubscriberIdempotent ReceiverService ActivatorSystem ManagementControl BusDetourWire TapMessage HistoryMessage StoreSmart ProxyTest MessageChannel PurgerInterlude: Systems Management ExampleInstrumenting Loan BrokerIntegration Patterns in PracticeCase Study: Bond Trading SystemConcluding RemarksEmerging StandardsAppendicesBibliographyRevision HistoryIntroduction to Simple Messaging ExamplesMessaging Patterns » Interlude: Simple Messaging\nContents⇐ PrevNext ⇒So far, we’ve introduced a lot of patterns. We’ve seen the basic Messaging Components, such as Message Channel, Message, and Message Endpoint. We’ve also seen detailed patterns for Messaging Channels and for Message Construction.\nSo how do all of these patterns fit together? How does a developer integrate applications using these patterns? What does the code look like, and how does it work?\nThis is the chapter where we really get to see the code. We have two examples:\n\nRequest/Reply — Demonstrates (in Java and .NET/C#) how to use messaging to send a request message and respond with a reply message.Publish/Subscribe — Explores how to use a JMS Topic to implement the Observer pattern.These two simple examples should get you started on how add messaging to your own applications.\nRequest/Reply ExampleThis is a simple but powerful example, transmitting a request and transmitting back a reply. It consists of two main classes:\n\nRequestor — The object that sends the request message and expects to receive the reply message.Replier — The object that receives the request message and sends a reply message in response.These two simple classes sending simple messages illustrate a number of the patterns:\n\nMessage Channel and Point-to-Point Channel — One channel for transmitting the requests, another for transmitting the replies.Document Message — The default type of message, used as both the request and the reply.Request-Reply — A pair of messages sent over a pair of channels, allowing the two applications to have a two-way conversation.Return Address — The channel to send the response on.Correlation Identifier — The ID of the request that caused this response.Datatype Channel — All of the messages on each channel should be of the same type.Invalid Message Channel — What happens to messages that aren’t of the right type.The example code also demostrates a couple of patterns from the Messaging Endpoints chapter later in the book:\n\nPolling Consumer — How the requestor consumes reply messages.Event-Driven Consumer — How the replier consumes request messages.While this book is technology-, product-, and language-neutral, code cannot be. So we’ve choosen two messaging programming platforms to implement this example:\n\nThe JMS API in Java J2EEThe MSMQ API in Microsoft .NET using C#The same request/reply example is implemented in both platforms. So choose your favorite platform as an example of how messaging works. If you’d like to see how messaging works on the other platform, even if you don’t know how to write code for that platform, you should be able to figure out how that code works by comparing it to the code in the language you already know.\nPublish/Subscribe ExampleThis example explores how to implement the Observer pattern using a Publish-Subscribe Channel. It considers distribution and threading issues and discusses how messaging greatly simplifies these issues. The example shows how to implement both the push and pull models of notification and compares the consequences of each. It also explores how to design an adaquate set of channels needed for a complex enterprise with numerous subjects notifing numerous observers.\nThe discussion and sample code will illustrate several patterns:\n\nPublish-Subscribe Channel — The channel that provides publish/subscribe notification.Event Message — The message type used to send notifications.Request-Reply — The technique used as part of the pull model for an observer to request state from the subject.Command Message — The message type used by an observer to request state from the subject.Document Message — The message type used by a subject to send its state to an observer.Return Address — Tells the subject how to send the state to the observer.Datatype Channel — The main guideline for whether two unrelated subjects can use the same channel to update the same group of observers.The example code also demostrates a couple of patterns from the Messaging Endpoints chapter later in the book:\n\nMessaging Gateway — How the subject and observer encapsulate the messaging code so that they are not messaging-specific.Event-Driven Consumer — How the observers consume notification messages.Durable Subscriber — An observer that does not want to miss notifications, even if the observer is temporarily disconnected when the notification is sent.This example is implemented in Java using JMS because JMS supports Publish-Subscribe Channel as an explicit feature of the API through its Topic interface. .NET does not provide a similar level of support for using the publish/subscribe semantics in MSMQ; when it does, the techniques in the JMS example should be readily applicable to .NET programs as well.\n\n  Integration Pattern Language\n  \n    Message Construct.\n    Message\n    Command Message\n    Document Message\n    Event Message\n    Request-Reply\n    Return Address\n    Correlation Identifier\n    Message Sequence\n    Message Expiration\n    Format Indicator\n\n    Message Routing\n    Pipes-and-Filters\n    Message Router\n    Content-based Router\n    Message Filter\n    Dynamic Router\n    Recipient List\n    Splitter\n\n    Aggregator\n    Resequencer\n    Composed Msg. Processor\n    Scatter-Gather\n    Routing Slip\n    Process Manager\n    Message Broker\n\n    MessageTransformation\n    Message Translator\n    Envelope Wrapper\n    Content Enricher\n    Content Filter\n    Claim Check\n    Normalizer\n    Canonical Data Model\n\n    Messaging Endpoints\n    Message Endpoint\n    Messaging Gateway\n    Messaging Mapper\n    Transactional Client\n    Polling Consumer\n    Event-driven Consumer\n\n    Competing Consumers\n    Message Dispatcher\n    Selective Consumer\n    Durable Subscriber\n    Idempotent Receiver\n    Service Activator\n\n    Messaging Channels\n    Message Channel\n    Point-to-Point Channel\n    Publish-Subscr. Channel\n    Datatype Channel\n    Invalid Message Channel\n    Dead Letter Channel\n    Guaranteed Delivery\n    Channel Adapter\n    Messaging Bridge\n    Message Bus\n\n    Systems Mgmt.\n    Control Bus\n    Detour\n    Wire Tap\n    Message History\n    Message Store\n    Smart Proxy\n    Test Message\n    Channel Purger\n\n    \n  \n» Read the latest in My Blog» Get more insights from My Articles» See me live in my Upcoming TalksEnterprise Integration PatternsThe de-facto language for designing asynchronous, distributed systems. Over 100,000 copies sold.The Software Architect Elevator\n       Rethink the role of architects as a connecting element across organizational layers. Acquire the technical, communication, and organizational skills to succeed in this new role.Cloud Strategy\n       Make your cloud migration a success by translating high-level goals into conscious decisions with well-understood trade-offs.Platform Strategy\n      Platforms can boost innovation through harmonization, but they aren't easy to build. Learn from over a decade of designing and rolling out IT platforms.© 2003, 2023  • Bobby Woolf • All rights reserved."
+    }
+  },
+  "block": {
+    "version": "1",
+    "dcrn": "Block::L1::AtRest",
+    "header": {
+      "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+      "block_id": "66349539",
+      "level": 1,
+      "timestamp": "1763985915",
+      "prev_id": "66349532",
+      "prev_proof": "MEQCIDrajxS7dXs0zpEiNP6oPZMKcNjneD+xIUCJepX5ae52AiAM7Fqus9wKrG64B/jiVaH6iIilzBlSP01NNL2n4EkmlA=="
+    },
+    "transactions": [
+      {
+        "version": "2",
+        "dcrn": "Transaction::L1::Stripped",
+        "header": {
+          "txn_type": "url",
+          "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+          "txn_id": "1e117eb6-7116-4d64-9cdf-c7f4540144d9",
+          "block_id": "66349539",
+          "timestamp": "1763985910",
+          "tag": "",
+          "invoker": ""
+        },
+        "proof": {
+          "full": "akhpz6qfVxT0VkKJYcnNxmVR82gMz8sqNMBSgaW7HVo=",
+          "stripped": "MEQCICitA8hSLldbXHnTD9JCvb0Fz8hJCtaqWnBZHnjkgGVvAiA4N5lyTHp061p3fbG8nC1xAq/e7FrT+ypch1bLt/DV6A=="
+        }
+      }
+    ],
+    "proof": {
+      "scheme": "trust",
+      "proof": "MEUCIQCk5pHFRh4ylXX0uEZTUoBzwsY58eYzd3xn3goyuaADmQIgXXggh6FukGkYerZeYJokU9TF+SLeku0RidD23vRCJKI="
+    }
+  },
+  "verifications": {
+    "L2": [],
+    "L3": [],
+    "L4": [],
+    "L5": []
+  }
+}

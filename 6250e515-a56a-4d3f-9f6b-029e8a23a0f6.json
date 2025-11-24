@@ -1,0 +1,98 @@
+{
+  "summary": {
+    "appliedTime": 0,
+    "timestamp": "1763987729",
+    "transactionType": "url",
+    "transactionId": "6250e515-a56a-4d3f-9f6b-029e8a23a0f6",
+    "securedBy": {
+      "networks": [],
+      "value": null
+    },
+    "hashPower": {
+      "combined": {
+        "value": null,
+        "units": ""
+      },
+      "networks": []
+    },
+    "verifications": [
+      {
+        "L1": 1
+      },
+      {
+        "L2": 0
+      },
+      {
+        "L3": 0
+      },
+      {
+        "L4": 0
+      },
+      {
+        "L5": 0
+      }
+    ]
+  },
+  "transaction": {
+    "dcrn": "Transaction::L1::FullTransaction",
+    "proof": {
+      "full": "0fe6dKrQ31fITO730hzE50C8DitweTlYZZ8cEqu6J9o=",
+      "stripped": "MEUCIQCgh3c+iHFUe5JiSY7VAZ6g/owSBOj0aUTvWtaTpyr4zQIgQrslRciisAdZJW02VXkPJzLv6okRAyRuFH9wPrQ3nnE="
+    },
+    "header": {
+      "tag": "",
+      "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+      "txn_id": "6250e515-a56a-4d3f-9f6b-029e8a23a0f6",
+      "invoker": "",
+      "block_id": "66349902",
+      "txn_type": "url",
+      "timestamp": "1763987729"
+    },
+    "version": "2",
+    "payload": {
+      "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/TestMessage.html",
+      "page": "\nMessaging PatternsHOME PATTERNS RAMBLINGS ARTICLES TALKS DOWNLOAD BOOKS CONTACTMessaging PatternsTable of ContentsPrefaceIntroductionSolving Integration Problems using PatternsIntegration StylesFile TransferShared DatabaseRemote Procedure InvocationMessagingMessaging SystemsMessage ChannelMessagePipes and FiltersMessage RouterMessage TranslatorMessage EndpointMessaging ChannelsPoint-to-Point ChannelPublish-Subscribe ChannelDatatype ChannelInvalid Message ChannelDead Letter ChannelGuaranteed DeliveryChannel AdapterMessaging BridgeMessage BusMessage ConstructionCommand MessageDocument MessageEvent MessageRequest-ReplyReturn AddressCorrelation IdentifierMessage SequenceMessage ExpirationFormat IndicatorInterlude: Simple MessagingJMS Request/Reply Example.NET Request/Reply ExampleJMS Publish/Subscribe ExampleMessage RoutingContent-Based RouterMessage FilterDynamic RouterRecipient ListSplitterAggregatorResequencerComposed Msg. ProcessorScatter-GatherRouting SlipProcess ManagerMessage BrokerMessage TransformationEnvelope WrapperContent EnricherContent FilterClaim CheckNormalizerCanonical Data ModelInterlude: Composed MessagingSynchronous (Web Services)Asynchronous (MSMQ)Asynchronous (TIBCO)Messaging EndpointsMessaging GatewayMessaging MapperTransactional ClientPolling ConsumerEvent-Driven ConsumerCompeting ConsumersMessage DispatcherSelective ConsumerDurable SubscriberIdempotent ReceiverService ActivatorSystem ManagementControl BusDetourWire TapMessage HistoryMessage StoreSmart ProxyTest MessageChannel PurgerInterlude: Systems Management ExampleInstrumenting Loan BrokerIntegration Patterns in PracticeCase Study: Bond Trading SystemConcluding RemarksEmerging StandardsAppendicesBibliographyRevision HistoryTest MessageMessaging Patterns » System Management\nContents⇐ PrevNext ⇒\n\n\n\nThe Control Bus describes a number of approaches to monitor the health of the message processing system.  Each component in the system can publish periodic \"heartbeat\" messages to the control bus in order to keep the monitoring mechanism informed that the component is still active.  The heartbeat messages can contain vital stats of the component as well, such as the number of messages processed, the average time required to process a message or the percentage of CPU utilization on the machine.\n\n\nWhat happens, though, if a component is actively processing messages, but garbles outgoing messages due to an internal fault?\n\nTherefore, use Test Message to assure the health of message processing components (see Figure).The Test Message pattern relies on the following components:\n\nThe Test Data Generator creates messages to be sent to the component for testing.  Test data may be constant, driven by a test data file or generated randomly.The Test Message Injector inserts test data into the regular stream of data messages sent to the component.  The main role of the injector is to tag messages in order to differentiate 'real' application messages from test messages.  This can be accomplished by inserting a special header field.  If we have no control over the message structure, we can try to use special values to indicate test messages (e.g. OrderID = 999999).  This changes the semantics of application data by using the same field to represent application data (the actual order number) and control information (this is a test message).  Therefore, this approach should be used only as a last resort.The Test Message Separator extracts the results of test messages from the output stream. This can usually be accomplished by using a Content-Based Router.The Test Data Verifier compares actual results with expected results and flags an exception if a discrepancy is discovered.  Depending on the nature of the test data, the verifier may need access to the original test data....\nRead the entire pattern in the book Enterprise Integration PatternsRelated patterns: Content-Based Router, Control Bus, Return Address, Loan Broker System Management\n  Integration Pattern Language\n  \n    Message Construct.\n    Message\n    Command Message\n    Document Message\n    Event Message\n    Request-Reply\n    Return Address\n    Correlation Identifier\n    Message Sequence\n    Message Expiration\n    Format Indicator\n\n    Message Routing\n    Pipes-and-Filters\n    Message Router\n    Content-based Router\n    Message Filter\n    Dynamic Router\n    Recipient List\n    Splitter\n\n    Aggregator\n    Resequencer\n    Composed Msg. Processor\n    Scatter-Gather\n    Routing Slip\n    Process Manager\n    Message Broker\n\n    MessageTransformation\n    Message Translator\n    Envelope Wrapper\n    Content Enricher\n    Content Filter\n    Claim Check\n    Normalizer\n    Canonical Data Model\n\n    Messaging Endpoints\n    Message Endpoint\n    Messaging Gateway\n    Messaging Mapper\n    Transactional Client\n    Polling Consumer\n    Event-driven Consumer\n\n    Competing Consumers\n    Message Dispatcher\n    Selective Consumer\n    Durable Subscriber\n    Idempotent Receiver\n    Service Activator\n\n    Messaging Channels\n    Message Channel\n    Point-to-Point Channel\n    Publish-Subscr. Channel\n    Datatype Channel\n    Invalid Message Channel\n    Dead Letter Channel\n    Guaranteed Delivery\n    Channel Adapter\n    Messaging Bridge\n    Message Bus\n\n    Systems Mgmt.\n    Control Bus\n    Detour\n    Wire Tap\n    Message History\n    Message Store\n    Smart Proxy\n    Test Message\n    Channel Purger\n\n    \n  \n» Read the latest in My Blog» Get more insights from My Articles» See me live in my Upcoming TalksYou can reuse the following elements under the Creative Commons Attribution license: pattern icon, pattern name, problem and solution statements (in bold), and the sketch. Other portions are protected by copyright.Enterprise Integration PatternsThe de-facto language for designing asynchronous, distributed systems. Over 100,000 copies sold.The Software Architect Elevator\n       Rethink the role of architects as a connecting element across organizational layers. Acquire the technical, communication, and organizational skills to succeed in this new role.Cloud Strategy\n       Make your cloud migration a success by translating high-level goals into conscious decisions with well-understood trade-offs.Platform Strategy\n      Platforms can boost innovation through harmonization, but they aren't easy to build. Learn from over a decade of designing and rolling out IT platforms.© 2003, 2023  • Bobby Woolf • All rights reserved."
+    }
+  },
+  "block": {
+    "version": "1",
+    "dcrn": "Block::L1::AtRest",
+    "header": {
+      "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+      "block_id": "66349902",
+      "level": 1,
+      "timestamp": "1763987730",
+      "prev_id": "66349897",
+      "prev_proof": "MEUCIQCFOKel8XEqGx20pIf+5auhqxexjqHGhTS7apBRMVeh3wIgfQm7eaewDnird8pkXuza7xXiRnGmjRvEcPTWzxk8+hE="
+    },
+    "transactions": [
+      {
+        "version": "2",
+        "dcrn": "Transaction::L1::Stripped",
+        "header": {
+          "txn_type": "url",
+          "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+          "txn_id": "6250e515-a56a-4d3f-9f6b-029e8a23a0f6",
+          "block_id": "66349902",
+          "timestamp": "1763987729",
+          "tag": "",
+          "invoker": ""
+        },
+        "proof": {
+          "full": "0fe6dKrQ31fITO730hzE50C8DitweTlYZZ8cEqu6J9o=",
+          "stripped": "MEUCIQCgh3c+iHFUe5JiSY7VAZ6g/owSBOj0aUTvWtaTpyr4zQIgQrslRciisAdZJW02VXkPJzLv6okRAyRuFH9wPrQ3nnE="
+        }
+      }
+    ],
+    "proof": {
+      "scheme": "trust",
+      "proof": "MEUCIQCvGp0N2P7qM9zlhVEChSkWnfvCtlkUO3v5na+yANtl9wIgQmjbz5FfZw78vTZN/6kLVaRmJsD7fwoFfut34AISurc="
+    }
+  },
+  "verifications": {
+    "L2": [],
+    "L3": [],
+    "L4": [],
+    "L5": []
+  }
+}

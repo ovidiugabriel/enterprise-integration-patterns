@@ -1,0 +1,147 @@
+{
+  "summary": {
+    "appliedTime": 7144794,
+    "timestamp": "1763986430",
+    "transactionType": "url",
+    "transactionId": "fc8c18b2-d9ff-4bea-bdc7-b9dc40b207ae",
+    "securedBy": {
+      "networks": [],
+      "value": null
+    },
+    "hashPower": {
+      "combined": {
+        "value": null,
+        "units": ""
+      },
+      "networks": []
+    },
+    "verifications": [
+      {
+        "L1": 1
+      },
+      {
+        "L2": 2
+      },
+      {
+        "L3": 0
+      },
+      {
+        "L4": 0
+      },
+      {
+        "L5": 0
+      }
+    ]
+  },
+  "transaction": {
+    "dcrn": "Transaction::L1::FullTransaction",
+    "proof": {
+      "full": "iwumZaB9l+SlT+aZw+KOeB2cZ7r7QyqHuqmN/El7Rhg=",
+      "stripped": "MEUCIQDX8C9oR78rcbIOcrCEXgHzJN6FF9WMG/6W32sc3HYKpgIgQIbDlHjfO64pTuJOStpPUwrUMNrn6qIUdllBytEsPWM="
+    },
+    "header": {
+      "tag": "",
+      "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+      "txn_id": "fc8c18b2-d9ff-4bea-bdc7-b9dc40b207ae",
+      "invoker": "",
+      "block_id": "66349642",
+      "txn_type": "url",
+      "timestamp": "1763986430"
+    },
+    "version": "2",
+    "payload": {
+      "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/ProcessManager.html",
+      "page": "\nMessaging PatternsHOME PATTERNS RAMBLINGS ARTICLES TALKS DOWNLOAD BOOKS CONTACTMessaging PatternsTable of ContentsPrefaceIntroductionSolving Integration Problems using PatternsIntegration StylesFile TransferShared DatabaseRemote Procedure InvocationMessagingMessaging SystemsMessage ChannelMessagePipes and FiltersMessage RouterMessage TranslatorMessage EndpointMessaging ChannelsPoint-to-Point ChannelPublish-Subscribe ChannelDatatype ChannelInvalid Message ChannelDead Letter ChannelGuaranteed DeliveryChannel AdapterMessaging BridgeMessage BusMessage ConstructionCommand MessageDocument MessageEvent MessageRequest-ReplyReturn AddressCorrelation IdentifierMessage SequenceMessage ExpirationFormat IndicatorInterlude: Simple MessagingJMS Request/Reply Example.NET Request/Reply ExampleJMS Publish/Subscribe ExampleMessage RoutingContent-Based RouterMessage FilterDynamic RouterRecipient ListSplitterAggregatorResequencerComposed Msg. ProcessorScatter-GatherRouting SlipProcess ManagerMessage BrokerMessage TransformationEnvelope WrapperContent EnricherContent FilterClaim CheckNormalizerCanonical Data ModelInterlude: Composed MessagingSynchronous (Web Services)Asynchronous (MSMQ)Asynchronous (TIBCO)Messaging EndpointsMessaging GatewayMessaging MapperTransactional ClientPolling ConsumerEvent-Driven ConsumerCompeting ConsumersMessage DispatcherSelective ConsumerDurable SubscriberIdempotent ReceiverService ActivatorSystem ManagementControl BusDetourWire TapMessage HistoryMessage StoreSmart ProxyTest MessageChannel PurgerInterlude: Systems Management ExampleInstrumenting Loan BrokerIntegration Patterns in PracticeCase Study: Bond Trading SystemConcluding RemarksEmerging StandardsAppendicesBibliographyRevision HistoryProcess ManagerMessaging Patterns » Message Routing\nContents⇐ PrevNext ⇒\n\n\nThe Routing Slip demonstrates how a message can be routed through a dynamic series of processing steps. The solution of the Routing Slip is based on two key assumptions:  the sequence of processing steps has to be determined up-front and the sequence is linear. In many cases, these assumptions may not be fulfilled. For example, routing decisions might have to be made based on intermediate results. Or, the processing steps may not be sequential, but multiple steps might be executed in parallel.\nHow do we route a message through multiple processing steps when the required steps may not be known at design-time and may not be sequential?\nUse a central processing unit, a Process Manager, to maintain the state of the sequence and determine the next processing step based on intermediate results.First of all, let me clarify that the design and configuration of a Process Manager is a pretty extensive topic.  We could probably fill a whole book (Volume 2, maybe?) with patterns related to the design of workflow or business process management. Therefore, this pattern is intended primarily to \"round off\" the topic of routing patterns and to provide a pointer into the direction of workflow and process modeling. By no means is it a comprehensive treatment of business process design.\nUsing a Process Manager results in a so-called hub-and-spoke pattern of message flow (see diagram).  An incoming message initializes the Process Manager. We call this message the trigger message.  Based on the rules inside the Process Manager, it sends a message (1) to the first processing step, implemented by Processing Unit A. After unit A completes its task it sends a reply message back to the Process Manager.  Next, the Process Manager determines the next step to be executed and sends message (2) to the next processing unit. As a result, all message traffic runs through this central 'hub', hence the term hub-and-spoke. The downside of this central control element is the danger of turning the Process Manager into a performance bottleneck.\nThe versatility of a Process Manager is at the same time its biggest strength and weakness. A Process Manager can execute any sequence of steps, sequential or in parallel. Therefore, almost any integration problem can be solved with a Process Manager. Likewise, most of the patterns introduced in this chapter could be implemented using a Process Manager. In fact, many EAI vendors make you believe that every integration problem is a process problem. We think that using a Process Manager for every situation may be overkill. It can distract from the core design issue and also cause significant performance overhead.\n...\nRead the entire pattern in the book Enterprise Integration PatternsExample: Serverless Loan Broker with AWS Step FunctionsNEW\n  The implementation of the Loan Broker example with AWS serverless services employs AWS Step Functions as Process Manager. Step Functions orchestrates a series of tasks and maintains state across tasks in a JSON document, which covers the characteristics of a Process Manager quote well.\n\n  Example: Serverless Loan Broker with GCP WorkflowsNEW\n  The implementation of the Loan Broker example with GCP employs GCP Workflows as Process Manager.\n\n  Related patterns: Aggregator, Asynchronous Implementation with MSMQ, Asynchronous Implementation with TIBCO ActiveEnterprise, Content-Based Router, Correlation Identifier, Emerging Standards and Futures in Enterprise Integration, Message Channel, Message History, Message Store, Message Translator, Pipes and Filters, Publish-Subscribe Channel, Routing Slip, Claim Check\n  Integration Pattern Language\n  \n    Message Construct.\n    Message\n    Command Message\n    Document Message\n    Event Message\n    Request-Reply\n    Return Address\n    Correlation Identifier\n    Message Sequence\n    Message Expiration\n    Format Indicator\n\n    Message Routing\n    Pipes-and-Filters\n    Message Router\n    Content-based Router\n    Message Filter\n    Dynamic Router\n    Recipient List\n    Splitter\n\n    Aggregator\n    Resequencer\n    Composed Msg. Processor\n    Scatter-Gather\n    Routing Slip\n    Process Manager\n    Message Broker\n\n    MessageTransformation\n    Message Translator\n    Envelope Wrapper\n    Content Enricher\n    Content Filter\n    Claim Check\n    Normalizer\n    Canonical Data Model\n\n    Messaging Endpoints\n    Message Endpoint\n    Messaging Gateway\n    Messaging Mapper\n    Transactional Client\n    Polling Consumer\n    Event-driven Consumer\n\n    Competing Consumers\n    Message Dispatcher\n    Selective Consumer\n    Durable Subscriber\n    Idempotent Receiver\n    Service Activator\n\n    Messaging Channels\n    Message Channel\n    Point-to-Point Channel\n    Publish-Subscr. Channel\n    Datatype Channel\n    Invalid Message Channel\n    Dead Letter Channel\n    Guaranteed Delivery\n    Channel Adapter\n    Messaging Bridge\n    Message Bus\n\n    Systems Mgmt.\n    Control Bus\n    Detour\n    Wire Tap\n    Message History\n    Message Store\n    Smart Proxy\n    Test Message\n    Channel Purger\n\n    \n  \n» Read the latest in My Blog» Get more insights from My Articles» See me live in my Upcoming TalksYou can reuse the following elements under the Creative Commons Attribution license: pattern icon, pattern name, problem and solution statements (in bold), and the sketch. Other portions are protected by copyright.Enterprise Integration PatternsThe de-facto language for designing asynchronous, distributed systems. Over 100,000 copies sold.The Software Architect Elevator\n       Rethink the role of architects as a connecting element across organizational layers. Acquire the technical, communication, and organizational skills to succeed in this new role.Cloud Strategy\n       Make your cloud migration a success by translating high-level goals into conscious decisions with well-understood trade-offs.Platform Strategy\n      Platforms can boost innovation through harmonization, but they aren't easy to build. Learn from over a decade of designing and rolling out IT platforms.© 2003, 2023  • Bobby Woolf • All rights reserved."
+    }
+  },
+  "block": {
+    "version": "1",
+    "dcrn": "Block::L1::AtRest",
+    "header": {
+      "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+      "block_id": "66349642",
+      "level": 1,
+      "timestamp": "1763986430",
+      "prev_id": "66349638",
+      "prev_proof": "MEQCIBuNtp1oZvgaVfO4Fe4doyoNLCs2SThWDYSu+YyxBQjDAiAsqSGzNIeSV4hDKQIgodcSqEYZJEO7qNkNRKHIqgDr1g=="
+    },
+    "transactions": [
+      {
+        "version": "2",
+        "dcrn": "Transaction::L1::Stripped",
+        "header": {
+          "txn_type": "url",
+          "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+          "txn_id": "fc8c18b2-d9ff-4bea-bdc7-b9dc40b207ae",
+          "block_id": "66349642",
+          "timestamp": "1763986430",
+          "tag": "",
+          "invoker": ""
+        },
+        "proof": {
+          "full": "iwumZaB9l+SlT+aZw+KOeB2cZ7r7QyqHuqmN/El7Rhg=",
+          "stripped": "MEUCIQDX8C9oR78rcbIOcrCEXgHzJN6FF9WMG/6W32sc3HYKpgIgQIbDlHjfO64pTuJOStpPUwrUMNrn6qIUdllBytEsPWM="
+        }
+      }
+    ],
+    "proof": {
+      "scheme": "trust",
+      "proof": "MEUCIQDNwKrab+6xkVOYQAM0+zFlMgkU6c7qdr1JHxlTxIdpIQIgF44q1ElGjxRWjOHsPLDS4HhfwHw2fkNkoYr/kTJ2QZQ="
+    }
+  },
+  "verifications": {
+    "L2": [
+      {
+        "version": "1",
+        "dcrn": "Block::L2::AtRest",
+        "header": {
+          "dc_id": "295QrxBfmYmvGnu1XEdthEVZWJ79W3p2B6vws3iKiyWgt",
+          "current_ddss": "0",
+          "level": 2,
+          "block_id": "83555",
+          "timestamp": "1763986434",
+          "prev_proof": "MEUCIQCfwy4Gd/ySUpVfbbgVXjgvC+zwPXX1fgcC4o7h2NW/xAIgXAnZHgMqOi76MFZnoXXyWRq3KvLD+IsMfZq2yJYn5EM="
+        },
+        "validation": {
+          "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+          "block_id": "66349642",
+          "stripped_proof": "MEUCIQDNwKrab+6xkVOYQAM0+zFlMgkU6c7qdr1JHxlTxIdpIQIgF44q1ElGjxRWjOHsPLDS4HhfwHw2fkNkoYr/kTJ2QZQ=",
+          "transactions": {
+            "fc8c18b2-d9ff-4bea-bdc7-b9dc40b207ae": true
+          }
+        },
+        "proof": {
+          "scheme": "trust",
+          "proof": "MEQCIFK1VRZnPVeYq4Pv3vbvhUBd8t1xFA3dMhPRs0vIZdI5AiBSJJFPRoLjSE8pGEcawKw/E9ifrDRejP0MRVSf0j4Dxw=="
+        }
+      },
+      {
+        "version": "1",
+        "dcrn": "Block::L2::AtRest",
+        "header": {
+          "dc_id": "2B52MWbENGzzPrAc4Ez6RtdbVEQt9rVpfr1zQHZKefU5X",
+          "current_ddss": "7144794",
+          "level": 2,
+          "block_id": "12935",
+          "timestamp": "1763986434",
+          "prev_proof": "MEUCIQCikGmHnIkQtD09xw8doGS9R/pUKF5tvVE2NgdK2qtJegIgO/ke5jOfeo4n+iR7tRUXQZnou45z3vejmASnUWFsbek="
+        },
+        "validation": {
+          "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+          "block_id": "66349642",
+          "stripped_proof": "MEUCIQDNwKrab+6xkVOYQAM0+zFlMgkU6c7qdr1JHxlTxIdpIQIgF44q1ElGjxRWjOHsPLDS4HhfwHw2fkNkoYr/kTJ2QZQ=",
+          "transactions": {
+            "fc8c18b2-d9ff-4bea-bdc7-b9dc40b207ae": true
+          }
+        },
+        "proof": {
+          "scheme": "trust",
+          "proof": "MEQCIFaNT0KYq14J3yJ3Giokt/H9mVv4MHnxPP37IDjV7ZMpAiBCoC1TTFx0veXfkX/qpAs8eawRxavtmP97NCJDSszpPA=="
+        }
+      }
+    ],
+    "L3": [],
+    "L4": [],
+    "L5": []
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "summary": {
+    "appliedTime": 0,
+    "timestamp": "1763987950",
+    "transactionType": "url",
+    "transactionId": "90abc1ad-8bb6-4ae2-9dee-b535dd40ff8b",
+    "securedBy": {
+      "networks": [],
+      "value": null
+    },
+    "hashPower": {
+      "combined": {
+        "value": null,
+        "units": ""
+      },
+      "networks": []
+    },
+    "verifications": [
+      {
+        "L1": 1
+      },
+      {
+        "L2": 0
+      },
+      {
+        "L3": 0
+      },
+      {
+        "L4": 0
+      },
+      {
+        "L5": 0
+      }
+    ]
+  },
+  "transaction": {
+    "dcrn": "Transaction::L1::FullTransaction",
+    "proof": {
+      "full": "YNHHF5uG05WSWqDFElMSB2P2/9Kj9oV6Ox3KJQyt320=",
+      "stripped": "MEQCIGOk/DTuGysrw9S08bhRVc+uXhF6DDj5z1FICBBM79qTAiB7047ClmECIgStnl10U7ZJggQbNlkAWDcLKN9wqKPorA=="
+    },
+    "header": {
+      "tag": "",
+      "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+      "txn_id": "90abc1ad-8bb6-4ae2-9dee-b535dd40ff8b",
+      "invoker": "",
+      "block_id": "66349947",
+      "txn_type": "url",
+      "timestamp": "1763987950"
+    },
+    "version": "2",
+    "payload": {
+      "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/bib.html",
+      "page": "\nMessaging PatternsHOME PATTERNS RAMBLINGS ARTICLES TALKS DOWNLOAD BOOKS CONTACT\nMessaging PatternsTable of ContentsPrefaceIntroductionSolving Integration Problems using PatternsIntegration StylesFile TransferShared DatabaseRemote Procedure InvocationMessagingMessaging SystemsMessage ChannelMessagePipes and FiltersMessage RouterMessage TranslatorMessage EndpointMessaging ChannelsPoint-to-Point ChannelPublish-Subscribe ChannelDatatype ChannelInvalid Message ChannelDead Letter ChannelGuaranteed DeliveryChannel AdapterMessaging BridgeMessage BusMessage ConstructionCommand MessageDocument MessageEvent MessageRequest-ReplyReturn AddressCorrelation IdentifierMessage SequenceMessage ExpirationFormat IndicatorInterlude: Simple MessagingJMS Request/Reply Example.NET Request/Reply ExampleJMS Publish/Subscribe ExampleMessage RoutingContent-Based RouterMessage FilterDynamic RouterRecipient ListSplitterAggregatorResequencerComposed Msg. ProcessorScatter-GatherRouting SlipProcess ManagerMessage BrokerMessage TransformationEnvelope WrapperContent EnricherContent FilterClaim CheckNormalizerCanonical Data ModelInterlude: Composed MessagingSynchronous (Web Services)Asynchronous (MSMQ)Asynchronous (TIBCO)Messaging EndpointsMessaging GatewayMessaging MapperTransactional ClientPolling ConsumerEvent-Driven ConsumerCompeting ConsumersMessage DispatcherSelective ConsumerDurable SubscriberIdempotent ReceiverService ActivatorSystem ManagementControl BusDetourWire TapMessage HistoryMessage StoreSmart ProxyTest MessageChannel PurgerInterlude: Systems Management ExampleInstrumenting Loan BrokerIntegration Patterns in PracticeCase Study: Bond Trading SystemConcluding RemarksEmerging StandardsAppendicesBibliographyRevision HistoryBibliographyMessaging Patterns » Appendices\nContents⇐ PrevNext ⇒AlexanderC. Alexander, S. Ishikawa, M Silverstein,\n\tA Pattern Language  - Towns Buildings Construction, Oxford University Press, 1977, \n\t\tISBN: 0195019199Probably the most quoted book in any work related to patterns.  I actually used a number of Alexander's patterns to design a beach house for an interior architecture class.  It is interesting to note that Alexander's desire to dissect architecture and design into a set of composable constructs may stem from his study of mathematics.  His thesis published as \"Notes on the synthesis of form\" references a set of programs that he developed in IBM 7090 assembly code.  So the tremendous success of Alexander's patterns in the software community is not quite coincidental.AlpertS. Alpert, K. Brown, B. Woolf,\n\tThe Design Patterns Smalltalk Companion, Addison-Wesley, 1998, \n\t\tISBN: 0201184621BoxDon Box,\n\tEssential .NET, Volume 1: the Common Language Runtime, Addison-Wesley, 2002, \n\t\tISBN: 0201734117More than you ever wanted to know about the inner workings of the CLR...BPEL4WSBusiness Process Execution Language for Web Services, Version 1.0, http://www.ibm.com/developerworks/webservices/library/ws-bpelCSPC. A. R. Hoare,\n\tCommunicating Sequential Processes, Communications of the ACM , 1978, http://doi.acm.org/10.1145/359576.359585ACM on-line library access is required to see the full-text version of this article.CoreJ2EEAlur, Crupi, Malks,\n\tCore J2EE Patterns: Best Practices and Design Strategies (2nd Edition), Prentice Hall PTR, 2003, \n\t\tISBN: 0131422464DickmanAlan Dickman,\n\tDesigning Applications with MSMQ, Addison-Wesley, 1998, \n\t\tISBN: 0201325810DouglassBruce Powel Douglass,\n\tReal-Time Design Patterns, Addison-Wesley, 2003, \n\t\tISBN: 0201699567This book proves the transportability of patterns across domains. Some of Douglass' reliability patterns prove very useful in the context of enterprise messaging.EAAMartin Fowler,\n\tPatterns of Enterprise Application Architecture, Addison-Wesley, 2003, \n\t\tISBN: 0321127420The most comprehensive book yet on application architecture patterns. Even though it covers 51 patterns, it is an easy and interesting read while never sacrificing technical accuracy. OK, just buy the dang book :-)EJB20Enterprise JavaBeans Specification, Version 2.0, http://java.sun.com/products/ejb/docs.htmlGarlanMary Shaw, Garlan David,\n\tSoftware Architecture: Perspectives on an Emerging Discipline, Prentice Hall, 1996, \n\t\tISBN: 0131829572GoFErich Gamma, Richard Helm, Ralph Johnson, John Vlissides,\n\tDesign Patterns: Elements of Reusable Object-Oriented Software, Addison-Wesley, 1995, \n\t\tISBN: 0201633612Surely the second most quoted book in any work on patterns.Graham02Steve Graham, Simon Simeonov, Toufic Boubez, Glen Daniels, Doug Davis, Yuichi Nakamura, Ryo Nyeama,\n\tBuilding Web Services with Java: Making Sense of XML, SOAP and UDDI, SAMS Publishing, 2002, \n\t\tISBN: 0672321815HohmannLuke Hohmann,\n\tBeyond Software Architecture: Creating and Sustaining Winning Solutions, Addison-Wesley, 2003, \n\t\tISBN: 0201775948HapnerMark Hapner, Rich Burridge, Rahul Sharma, Joseph Fialli, Kim Haase,\n\tJava Messaging Service API Tutorial and Reference, Addison-Wesley, 2002, \n\t\tISBN: 0201784726JMSJava Message Service (JMS), Sun Microsystems, http://java.sun.com/products/jms/JMS11Java Message Service (the Sun Java Message Service (JMS) 1.1 Specification), Sun Microsystems, http://java.sun.com/products/jms/docs.htmlJTATransactions and Java Technology, http://java.sun.com/j2ee/transactions.htmlKahnG. Kahn,\n\tThe Semantics of a Simple Language for Parallel Programming, Information Processing 74: Proc. IFIP Congress 74, North-Holland Publishing Co., 1974, KayeDoug Kaye,\n\tLoosely Coupled: The Missing Pieces of Web Services, RDS Press, 2003, \n\t\tISBN: 1881378241A refreshing look at Web services. Instead of wading through APIs we get to read about the core principles at work in Service-Oriented Architectures in a technology-neutral jargon-free way. This book is likely too high-level for developers itching to make that SOAP call but it is ideal for technical managers and architects who have to explain these concepts to non-techies.KentWilliam Kent,\n\tData and Reality, 1stBooks, 2000, \n\t\tISBN: 1585009709A classic book (the original edition is from 1978) that tells us why modeling reality inside a computer system is so hard.  You can hardcover at Amazon for $45, but 1stBooks offers an electronic version for $8.95 or a $30 paperback version at http://www.1stbooks.com.LewisRhys Lewis,\n\tAdvanced Messaging Applications with MSMQ and MQSeries, Que, 2000, \n\t\tISBN: 078972023XLeymanFrank Leyman, et al.,\n\tProduction Workflow: Concepts and Techniques, Prentice-Hall PTR, 1999, \n\t\tISBN: 0130217530MDMSGMultiple-Destination Messaging, http://msdn.microsoft.com/library/Monson-HaefelRichard Monson-Haefel and David A. Chappell,\n\tJava Message Service, O’Reilly, 2001, \n\t\tISBN: 0596000685MicroWorkflowDragos Manolescu,\n\tMicro-Workflow: A Workflow Architecture Supporting Compositional Object-Oriented Software Development, http://micro-workflow.com/PhDThesis/phdthesis.pdfMonroeRobert T. Monroe, Drew Kompanek, Ralph Melton, David Garlan,\n\tStylized Architecture, Design Patterns, and Objects, 1996, http://www-2.cs.cmu.edu/afs/cs/project/compose/ftp/pdf/ObjPatternsArch-ieee97.pdfMQSeriesMQSeries from IBM, http://www.ibm.com/software/mqseriesMSMQ01Microsoft Message Queuing (MSMQ), http://www.microsoft.com/msmqPOSABuschmann et al,\n\tPattern-Oriented Software Architecture, Wiley, 1996, \n\t\tISBN: 0471958697A great book on architecture and design patterns.POSA2Schmidt et al,\n\tPattern-Oriented Software Architecture Vol.2, Wiley, 2000, \n\t\tISBN: 0471606952More patterns focused on distributed systems and concurrency issues.PatternFormsPattern Forms, Wiki-Wiki-Web, http://c2.com/cgi-bin/wiki?PatternFormsA list of commonly used pattern forms and their differences.PLOPD1James Coplien, Douglas Schmidt (Editor),\n\tPattern Languages of Program Design, Addision-Wesley, 1995, \n\t\tISBN: 0201607344The proceedings from the first PLoP conference. These proceedings contain a lot of papers that formed the basis for later books, such as  POSA. This volume contain's Frank Buschmann's and Regine Meunier's \"A System of Patterns\", Regine Meunier's \"The Pipes and Filters Architecture\", and Diane Mularz' \"Pattern-Based Integration Architectures\".SharpAlec Sharp, Patrick McDermott ,\n\tWorkflow Modeling: Tools for Process Improvement and Application Development, Artech House, 2001, \n\t\tISBN: 1580530214This book focuses on the modeling aspect of workflow -- an interesting read for analysts and business architects alike.SOAP 1.1W3C Simple Object Access Protocol (SOAP) 1.1 Specification, http://www.w3.org/TR/SOAP/SOAP 1.2 Part 2SOAP Version 1.2 Part 2: Adjuncts, http://www.w3.org/TR/soap12-part2/StevensW. Richard Stevens,\n\tTCP/IP Illustrated, Volume 1: The Protocols, Addison-Wesley, 1994, \n\t\tISBN: 0201633469SysMsgSystem.Messaging Namespace in the .NET Framework SDK, Microsoft, http://msdn.microsoft.com/library/TennisonJeni Tennison,\n\tXSLT and XPath On The Edge, John Wiley & Sons, 2001, \n\t\tISBN: 0764547763UMLUML Distilled: A Brief Guide to the Standard Object Modeling Language, Third Edition, Addison-Wesley, 2003, \n\t\tISBN: 0321193687UMLEAIUML Profile for Enterprise Application Integration, Object Management Group , 2002, http://cgi.omg.org/cgi-bin/doc?ptc/02-02-02WrightGary R. Wright,  W. Richard Stevens,\n\tTCP/IP Illustrated, Volume 2: The Implementation, Addison-Wesley, 1995, \n\t\tISBN: 020163354XWSAUSWeb Services Architecture Usage Scenarios, W3C, http://www.w3.org/TR/ws-arch-scenarios/WSDL 1.1Web Services Description Language (WSDL) 1.1, http://www.w3.org/TR/wsdlWSFLWeb Services Flow Language, IBM, http://www-3.ibm.com/software/solutions/webservices/pdf/WSFL.pdfWSMQWebSphere MQ Using Java, IBM, http://publibfp.boulder.ibm.com/epubs/pdf/csqzaw11.pdfXML 1.0Extensible Markup Language (XML) 1.0 (Second Edition), http://www.w3.org/TR/REC-xmlXSLT 1.0XSL Transformations (XSLT) Version 1.0 -- W3C Recommendation, http://www.w3.org/TR/xsltWaldoWaldo, J., Wyant, G., Wollrath, A., and Kendall, S.,\n\tA Note on Distributed Computing, Technical Report SMLI TR-94-29, Sun Microsystems Laboratories, November 1994, http://citeseer.nj.nec.com/waldo94note.htmlZahaviRon Zahavi,\n\tEnterprise Application Integration with CORBA , John Wiley & Sons, 1999, \n\t\tISBN: 0471327204\n  Integration Pattern Language\n  \n    Message Construct.\n    Message\n    Command Message\n    Document Message\n    Event Message\n    Request-Reply\n    Return Address\n    Correlation Identifier\n    Message Sequence\n    Message Expiration\n    Format Indicator\n\n    Message Routing\n    Pipes-and-Filters\n    Message Router\n    Content-based Router\n    Message Filter\n    Dynamic Router\n    Recipient List\n    Splitter\n\n    Aggregator\n    Resequencer\n    Composed Msg. Processor\n    Scatter-Gather\n    Routing Slip\n    Process Manager\n    Message Broker\n\n    MessageTransformation\n    Message Translator\n    Envelope Wrapper\n    Content Enricher\n    Content Filter\n    Claim Check\n    Normalizer\n    Canonical Data Model\n\n    Messaging Endpoints\n    Message Endpoint\n    Messaging Gateway\n    Messaging Mapper\n    Transactional Client\n    Polling Consumer\n    Event-driven Consumer\n\n    Competing Consumers\n    Message Dispatcher\n    Selective Consumer\n    Durable Subscriber\n    Idempotent Receiver\n    Service Activator\n\n    Messaging Channels\n    Message Channel\n    Point-to-Point Channel\n    Publish-Subscr. Channel\n    Datatype Channel\n    Invalid Message Channel\n    Dead Letter Channel\n    Guaranteed Delivery\n    Channel Adapter\n    Messaging Bridge\n    Message Bus\n\n    Systems Mgmt.\n    Control Bus\n    Detour\n    Wire Tap\n    Message History\n    Message Store\n    Smart Proxy\n    Test Message\n    Channel Purger\n\n    \n  \n» Read the latest in My Blog» Get more insights from My Articles» See me live in my Upcoming TalksEnterprise Integration PatternsThe de-facto language for designing asynchronous, distributed systems. Over 100,000 copies sold.The Software Architect Elevator\n       Rethink the role of architects as a connecting element across organizational layers. Acquire the technical, communication, and organizational skills to succeed in this new role.Cloud Strategy\n       Make your cloud migration a success by translating high-level goals into conscious decisions with well-understood trade-offs.Platform Strategy\n      Platforms can boost innovation through harmonization, but they aren't easy to build. Learn from over a decade of designing and rolling out IT platforms.© 2003, 2023  • Bobby Woolf • All rights reserved."
+    }
+  },
+  "block": {
+    "version": "1",
+    "dcrn": "Block::L1::AtRest",
+    "header": {
+      "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+      "block_id": "66349947",
+      "level": 1,
+      "timestamp": "1763987955",
+      "prev_id": "66349938",
+      "prev_proof": "MEUCIQDn3mMKnJhSxZKrcNTlbglBuDO3NKmr1ekmYz+XyV9SPgIgFacIqjZIho0NvKCztPPvonR4iknH/4XIEmWKTqvnMWQ="
+    },
+    "transactions": [
+      {
+        "version": "2",
+        "dcrn": "Transaction::L1::Stripped",
+        "header": {
+          "txn_type": "url",
+          "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+          "txn_id": "90abc1ad-8bb6-4ae2-9dee-b535dd40ff8b",
+          "block_id": "66349947",
+          "timestamp": "1763987950",
+          "tag": "",
+          "invoker": ""
+        },
+        "proof": {
+          "full": "YNHHF5uG05WSWqDFElMSB2P2/9Kj9oV6Ox3KJQyt320=",
+          "stripped": "MEQCIGOk/DTuGysrw9S08bhRVc+uXhF6DDj5z1FICBBM79qTAiB7047ClmECIgStnl10U7ZJggQbNlkAWDcLKN9wqKPorA=="
+        }
+      }
+    ],
+    "proof": {
+      "scheme": "trust",
+      "proof": "MEQCIGdPwtbcJkKPYmDSWVn2w0ArMKRwrEZvAeILzEYWN7N3AiATe+kRG71Pt/Nx1f9VWSG3rSuGVLEqslD/k2IYApse7g=="
+    }
+  },
+  "verifications": {
+    "L2": [],
+    "L3": [],
+    "L4": [],
+    "L5": []
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "summary": {
+    "appliedTime": 0,
+    "timestamp": "1763986344",
+    "transactionType": "url",
+    "transactionId": "70b47413-81cd-474f-9e78-c44d1c29f6b4",
+    "securedBy": {
+      "networks": [],
+      "value": null
+    },
+    "hashPower": {
+      "combined": {
+        "value": null,
+        "units": ""
+      },
+      "networks": []
+    },
+    "verifications": [
+      {
+        "L1": 1
+      },
+      {
+        "L2": 2
+      },
+      {
+        "L3": 0
+      },
+      {
+        "L4": 0
+      },
+      {
+        "L5": 0
+      }
+    ]
+  },
+  "transaction": {
+    "dcrn": "Transaction::L1::FullTransaction",
+    "proof": {
+      "full": "2SX4Lpa4ExtSred84bNZOnb/sFccp7wwKpXetp/Zxro=",
+      "stripped": "MEUCIQDj3/FOKvMHKTS7roC+HhcwaV46L0WB9tDTFC+Qz73IkwIgUYQM5ElD92AtXggDZaHG5bpMsuHU55bdIdiK94OL1J4="
+    },
+    "header": {
+      "tag": "",
+      "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+      "txn_id": "70b47413-81cd-474f-9e78-c44d1c29f6b4",
+      "invoker": "",
+      "block_id": "66349625",
+      "txn_type": "url",
+      "timestamp": "1763986344"
+    },
+    "version": "2",
+    "payload": {
+      "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/DistributionAggregate.html",
+      "page": "\nMessaging PatternsHOME PATTERNS RAMBLINGS ARTICLES TALKS DOWNLOAD BOOKS CONTACTMessaging PatternsTable of ContentsPrefaceIntroductionSolving Integration Problems using PatternsIntegration StylesFile TransferShared DatabaseRemote Procedure InvocationMessagingMessaging SystemsMessage ChannelMessagePipes and FiltersMessage RouterMessage TranslatorMessage EndpointMessaging ChannelsPoint-to-Point ChannelPublish-Subscribe ChannelDatatype ChannelInvalid Message ChannelDead Letter ChannelGuaranteed DeliveryChannel AdapterMessaging BridgeMessage BusMessage ConstructionCommand MessageDocument MessageEvent MessageRequest-ReplyReturn AddressCorrelation IdentifierMessage SequenceMessage ExpirationFormat IndicatorInterlude: Simple MessagingJMS Request/Reply Example.NET Request/Reply ExampleJMS Publish/Subscribe ExampleMessage RoutingContent-Based RouterMessage FilterDynamic RouterRecipient ListSplitterAggregatorResequencerComposed Msg. ProcessorScatter-GatherRouting SlipProcess ManagerMessage BrokerMessage TransformationEnvelope WrapperContent EnricherContent FilterClaim CheckNormalizerCanonical Data ModelInterlude: Composed MessagingSynchronous (Web Services)Asynchronous (MSMQ)Asynchronous (TIBCO)Messaging EndpointsMessaging GatewayMessaging MapperTransactional ClientPolling ConsumerEvent-Driven ConsumerCompeting ConsumersMessage DispatcherSelective ConsumerDurable SubscriberIdempotent ReceiverService ActivatorSystem ManagementControl BusDetourWire TapMessage HistoryMessage StoreSmart ProxyTest MessageChannel PurgerInterlude: Systems Management ExampleInstrumenting Loan BrokerIntegration Patterns in PracticeCase Study: Bond Trading SystemConcluding RemarksEmerging StandardsAppendicesBibliographyRevision HistoryComposed Message ProcessorMessaging Patterns » Message Routing\nContents⇐ PrevNext ⇒\n\n\n\nThe order-processing example presented in the Content-Based Router and Splitter patterns processes an incoming order consisting of individual line items.  Each line item requires an inventory check with the respective inventory system.  After all items have been verified we want to pass the validated order message to the next processing step.\n\n\n        How can you maintain the overall message flow when processing a message consisting of multiple elements, each of which may require different processing?\n    \n\n\t    Use Composed Message Processor to process a composite message. The Composed Message Processor splits the message up, routes the sub-messages to the appropriate destinations and re-aggregates the responses back into a single message.\n\tThe Composed Message Processor uses an Aggregator to reconcile the requests that were dispatched to the multiple inventory systems.  Each processing unit sends a response message to the aggregator stating the inventory on hand for the specified item. The Aggregator collects the individual responses and processes them based on a predefined algorithm as described under Aggregator.\n...\nRead the entire pattern in the book Enterprise Integration PatternsRelated patterns: Aggregator, Content-Based Router, Pipes and Filters, Splitter\n  Integration Pattern Language\n  \n    Message Construct.\n    Message\n    Command Message\n    Document Message\n    Event Message\n    Request-Reply\n    Return Address\n    Correlation Identifier\n    Message Sequence\n    Message Expiration\n    Format Indicator\n\n    Message Routing\n    Pipes-and-Filters\n    Message Router\n    Content-based Router\n    Message Filter\n    Dynamic Router\n    Recipient List\n    Splitter\n\n    Aggregator\n    Resequencer\n    Composed Msg. Processor\n    Scatter-Gather\n    Routing Slip\n    Process Manager\n    Message Broker\n\n    MessageTransformation\n    Message Translator\n    Envelope Wrapper\n    Content Enricher\n    Content Filter\n    Claim Check\n    Normalizer\n    Canonical Data Model\n\n    Messaging Endpoints\n    Message Endpoint\n    Messaging Gateway\n    Messaging Mapper\n    Transactional Client\n    Polling Consumer\n    Event-driven Consumer\n\n    Competing Consumers\n    Message Dispatcher\n    Selective Consumer\n    Durable Subscriber\n    Idempotent Receiver\n    Service Activator\n\n    Messaging Channels\n    Message Channel\n    Point-to-Point Channel\n    Publish-Subscr. Channel\n    Datatype Channel\n    Invalid Message Channel\n    Dead Letter Channel\n    Guaranteed Delivery\n    Channel Adapter\n    Messaging Bridge\n    Message Bus\n\n    Systems Mgmt.\n    Control Bus\n    Detour\n    Wire Tap\n    Message History\n    Message Store\n    Smart Proxy\n    Test Message\n    Channel Purger\n\n    \n  \n» Read the latest in My Blog» Get more insights from My Articles» See me live in my Upcoming TalksYou can reuse the following elements under the Creative Commons Attribution license: pattern icon, pattern name, problem and solution statements (in bold), and the sketch. Other portions are protected by copyright.Enterprise Integration PatternsThe de-facto language for designing asynchronous, distributed systems. Over 100,000 copies sold.The Software Architect Elevator\n       Rethink the role of architects as a connecting element across organizational layers. Acquire the technical, communication, and organizational skills to succeed in this new role.Cloud Strategy\n       Make your cloud migration a success by translating high-level goals into conscious decisions with well-understood trade-offs.Platform Strategy\n      Platforms can boost innovation through harmonization, but they aren't easy to build. Learn from over a decade of designing and rolling out IT platforms.© 2003, 2023  • Bobby Woolf • All rights reserved."
+    }
+  },
+  "block": {
+    "version": "1",
+    "dcrn": "Block::L1::AtRest",
+    "header": {
+      "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+      "block_id": "66349625",
+      "level": 1,
+      "timestamp": "1763986345",
+      "prev_id": "66349619",
+      "prev_proof": "MEQCIEnJl0ig4yQEKd4Od3HJuq/3A1MleSE64Z7sKNxqocZiAiBgZqKu0y4TlrvZtzZBYu38MjgxdYew+84poUN0UXgKJA=="
+    },
+    "transactions": [
+      {
+        "version": "2",
+        "dcrn": "Transaction::L1::Stripped",
+        "header": {
+          "txn_type": "url",
+          "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+          "txn_id": "70b47413-81cd-474f-9e78-c44d1c29f6b4",
+          "block_id": "66349625",
+          "timestamp": "1763986344",
+          "tag": "",
+          "invoker": ""
+        },
+        "proof": {
+          "full": "2SX4Lpa4ExtSred84bNZOnb/sFccp7wwKpXetp/Zxro=",
+          "stripped": "MEUCIQDj3/FOKvMHKTS7roC+HhcwaV46L0WB9tDTFC+Qz73IkwIgUYQM5ElD92AtXggDZaHG5bpMsuHU55bdIdiK94OL1J4="
+        }
+      }
+    ],
+    "proof": {
+      "scheme": "trust",
+      "proof": "MEUCIQDRAXDJZdGdwKiJMiJBjLG1J4D+aYC0XurODAmIfHeOdgIgN2t9AJ4aLkUQrYbTyODXJxizh1Pq5t3jWaOGEIbZpvY="
+    }
+  },
+  "verifications": {
+    "L2": [
+      {
+        "version": "1",
+        "dcrn": "Block::L2::AtRest",
+        "header": {
+          "dc_id": "w8jch6qz5HkysomgT5GtbvhDi23t7EBXaV6ehYVwyJkZ",
+          "current_ddss": "0",
+          "level": 2,
+          "block_id": "10147",
+          "timestamp": "1763986348",
+          "prev_proof": "MEQCIA/0mcT+G3nSqtJhklXk7KanAVYvM6N9xFex5AM58S4nAiAu307QsjyXJFEJf/iHnHOwc62/Us4djKMSPQnE9tr10w=="
+        },
+        "validation": {
+          "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+          "block_id": "66349625",
+          "stripped_proof": "MEUCIQDRAXDJZdGdwKiJMiJBjLG1J4D+aYC0XurODAmIfHeOdgIgN2t9AJ4aLkUQrYbTyODXJxizh1Pq5t3jWaOGEIbZpvY=",
+          "transactions": {
+            "70b47413-81cd-474f-9e78-c44d1c29f6b4": true
+          }
+        },
+        "proof": {
+          "scheme": "trust",
+          "proof": "MEQCIFuqsYQueFwIwIvJohLwyqxMxMmLVfK80/5Jhsdg8tP7AiBRXAVJ9jS7qCpqU6Pb6fFU6EWkLrLNIaicfO+T9mc5jg=="
+        }
+      },
+      {
+        "version": "1",
+        "dcrn": "Block::L2::AtRest",
+        "header": {
+          "dc_id": "vYHXtuMZaA3H79HXvtSAUkbDMdbkWfsyxGihzo5Xgccz",
+          "current_ddss": "0",
+          "level": 2,
+          "block_id": "14441",
+          "timestamp": "1763986349",
+          "prev_proof": "MEUCIQDqLl8jjS0qn2nwlCMf9GG3ktG1MjuD6aDpxPENDvkdgQIgYnkbcJj2PGAV/i+rUzt2eS5br0YJlYyoQdXKmDWX+Oc="
+        },
+        "validation": {
+          "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+          "block_id": "66349625",
+          "stripped_proof": "MEUCIQDRAXDJZdGdwKiJMiJBjLG1J4D+aYC0XurODAmIfHeOdgIgN2t9AJ4aLkUQrYbTyODXJxizh1Pq5t3jWaOGEIbZpvY=",
+          "transactions": {
+            "70b47413-81cd-474f-9e78-c44d1c29f6b4": true
+          }
+        },
+        "proof": {
+          "scheme": "trust",
+          "proof": "MEQCIGLJ4FDk8eq88ihUeQuBhq1vu9MgCWZdgZTekQFLmoFCAiBfnreZOgWGhLooljrMEeipqrHcN+HhZO3zi14HDys1Mw=="
+        }
+      }
+    ],
+    "L3": [],
+    "L4": [],
+    "L5": []
+  }
+}

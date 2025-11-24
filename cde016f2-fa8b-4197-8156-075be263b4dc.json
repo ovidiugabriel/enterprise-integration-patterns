@@ -1,0 +1,123 @@
+{
+  "summary": {
+    "appliedTime": 7144794,
+    "timestamp": "1763987469",
+    "transactionType": "url",
+    "transactionId": "cde016f2-fa8b-4197-8156-075be263b4dc",
+    "securedBy": {
+      "networks": [],
+      "value": null
+    },
+    "hashPower": {
+      "combined": {
+        "value": null,
+        "units": ""
+      },
+      "networks": []
+    },
+    "verifications": [
+      {
+        "L1": 1
+      },
+      {
+        "L2": 1
+      },
+      {
+        "L3": 0
+      },
+      {
+        "L4": 0
+      },
+      {
+        "L5": 0
+      }
+    ]
+  },
+  "transaction": {
+    "dcrn": "Transaction::L1::FullTransaction",
+    "proof": {
+      "full": "6LI6yCkrVyYyGXmU3AsP78P4XVfm0YNBq/J2J6Ly1YM=",
+      "stripped": "MEQCIBsz8HgMLp5GIb3lZMBnHgQExxozdbsD0F73TbMDMuJbAiBF7ui+gfkVg+PrKyT4acB32yFEVKRS45HaRRjaGix54A=="
+    },
+    "header": {
+      "tag": "",
+      "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+      "txn_id": "cde016f2-fa8b-4197-8156-075be263b4dc",
+      "invoker": "",
+      "block_id": "66349850",
+      "txn_type": "url",
+      "timestamp": "1763987469"
+    },
+    "version": "2",
+    "payload": {
+      "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/SystemManagementIntro.html",
+      "page": "\nMessaging PatternsHOME PATTERNS RAMBLINGS ARTICLES TALKS DOWNLOAD BOOKS CONTACT\nMessaging PatternsTable of ContentsPrefaceIntroductionSolving Integration Problems using PatternsIntegration StylesFile TransferShared DatabaseRemote Procedure InvocationMessagingMessaging SystemsMessage ChannelMessagePipes and FiltersMessage RouterMessage TranslatorMessage EndpointMessaging ChannelsPoint-to-Point ChannelPublish-Subscribe ChannelDatatype ChannelInvalid Message ChannelDead Letter ChannelGuaranteed DeliveryChannel AdapterMessaging BridgeMessage BusMessage ConstructionCommand MessageDocument MessageEvent MessageRequest-ReplyReturn AddressCorrelation IdentifierMessage SequenceMessage ExpirationFormat IndicatorInterlude: Simple MessagingJMS Request/Reply Example.NET Request/Reply ExampleJMS Publish/Subscribe ExampleMessage RoutingContent-Based RouterMessage FilterDynamic RouterRecipient ListSplitterAggregatorResequencerComposed Msg. ProcessorScatter-GatherRouting SlipProcess ManagerMessage BrokerMessage TransformationEnvelope WrapperContent EnricherContent FilterClaim CheckNormalizerCanonical Data ModelInterlude: Composed MessagingSynchronous (Web Services)Asynchronous (MSMQ)Asynchronous (TIBCO)Messaging EndpointsMessaging GatewayMessaging MapperTransactional ClientPolling ConsumerEvent-Driven ConsumerCompeting ConsumersMessage DispatcherSelective ConsumerDurable SubscriberIdempotent ReceiverService ActivatorSystem ManagementControl BusDetourWire TapMessage HistoryMessage StoreSmart ProxyTest MessageChannel PurgerInterlude: Systems Management ExampleInstrumenting Loan BrokerIntegration Patterns in PracticeCase Study: Bond Trading SystemConcluding RemarksEmerging StandardsAppendicesBibliographyRevision HistoryIntroduction to System ManagementMessaging Patterns » System Management\nContents⇐ PrevNext ⇒While developing a messaging solution is no easy task, operating such a solution in production is equally challenging: A message-based integration solution may produce, route and transform thousands or even millions of messages in a day.  We have to deal with exceptions, performance bottlenecks and changes in the participating systems. To make things ever more challenging, components are distributed across many platforms and machines that can reside at multiple locations.\nBesides the inherent complexities and scale of integrating distributed packaged and custom applications, the architectural benefits of loose coupling actually make testing and debugging a system harder. Martin Fowler refers to this as the \"Architect's dream, Developer's nightmare\" symptom: architectural principles of loose coupling and indirection reduce the assumptions systems make about each other and therefore provide flexibility. However, testing a system where a message producer is not aware of who the consumers of this message are, can be challenging. Add to that the asynchronous and temporal aspects of messaging and things get even more complicated. For example, the messaging solution may not even be designed for the message producer to receive a reply message from the recipient(s). Likewise, the messaging infrastructure typically guarantees the delivery of the message but not the delivery time. This makes it hard to develop test cases that rely on the results of the message delivery.\nWhen monitoring a message solution, we can track message at two different levels of abstraction. A typical System Management solution monitors how many messages are being sent or how long it took a message to be processed. These monitoring solutions do not inspect the message data except maybe for some fields in the message header such as the message identifier or the Message History. In contrast, Business Activity Monitoring (BAM) solutions focus on the payload data contained in the message, for example the Dollar value of all orders placed in the last hour. Many of the patterns presented in this section are general enough that they can be used for either purpose. However, because business activity monitoring is a whole new field in itself and shares many complexities with data warehousing (something we have not touched on at all), we decided to discuss the patterns in the context of system management.\nSystem Management patterns are designed to address these requirements and provide the tools to keep a complex message-based system running. We divided this chapter into three sections:\nMonitoring and ControllingA Control Bus provides a single point of control to manage and monitor a distributed solution. It connects multiple components to a central management console that can display the status of each component and monitor message traffic through the components. The console can also be used to send control commands to components, e.g. to change the message flow.\nWe may want to route messages through additional steps, such as validation or logging. Because these steps can introduce performance overheads, we may want to be able to switch them on and off via the control bus. A Detour gives us this ability.\nObserving and Analyzing Message TrafficSometimes we need to want to inspect the contents of a message without affecting the primary message flow. A Wire Tap allows us to tap into message traffic.\nWhen we debug a message-based system, is is a great aid to know where a specific message has been. The Message History provides this capability without introducing dependencies between components. \nWhile the Message History is tied to an individual message, a central  Message Store can provide a complete account of every message that traveled through the system. Combined with the Message History the Message Store can analyze all possible paths messages can take through the system.\nThe Wire Tap, Message History, and Message Store help us analyze the asynchronous flow of a message. In order to track messages sent to request-reply services, we need to insert a Smart Proxy into the message stream.\nTesting and DebuggingTesting a messaging system before deploying it into production is a good idea.  But testing should not stop there.  You should be actively verifying that the running messaging system is functioning properly. You can do this by periodically injecting a Test Message into the system and verifying the results.\nWhen a component fails or misbehaves, it is easy to end up with unwanted messages on a channel. During testing it is very useful to remove all remaining messages from a channel so that the components under test do not receive 'leftover' messages. A Channel Purger does that for us.\n\n  Integration Pattern Language\n  \n    Message Construct.\n    Message\n    Command Message\n    Document Message\n    Event Message\n    Request-Reply\n    Return Address\n    Correlation Identifier\n    Message Sequence\n    Message Expiration\n    Format Indicator\n\n    Message Routing\n    Pipes-and-Filters\n    Message Router\n    Content-based Router\n    Message Filter\n    Dynamic Router\n    Recipient List\n    Splitter\n\n    Aggregator\n    Resequencer\n    Composed Msg. Processor\n    Scatter-Gather\n    Routing Slip\n    Process Manager\n    Message Broker\n\n    MessageTransformation\n    Message Translator\n    Envelope Wrapper\n    Content Enricher\n    Content Filter\n    Claim Check\n    Normalizer\n    Canonical Data Model\n\n    Messaging Endpoints\n    Message Endpoint\n    Messaging Gateway\n    Messaging Mapper\n    Transactional Client\n    Polling Consumer\n    Event-driven Consumer\n\n    Competing Consumers\n    Message Dispatcher\n    Selective Consumer\n    Durable Subscriber\n    Idempotent Receiver\n    Service Activator\n\n    Messaging Channels\n    Message Channel\n    Point-to-Point Channel\n    Publish-Subscr. Channel\n    Datatype Channel\n    Invalid Message Channel\n    Dead Letter Channel\n    Guaranteed Delivery\n    Channel Adapter\n    Messaging Bridge\n    Message Bus\n\n    Systems Mgmt.\n    Control Bus\n    Detour\n    Wire Tap\n    Message History\n    Message Store\n    Smart Proxy\n    Test Message\n    Channel Purger\n\n    \n  \n» Read the latest in My Blog» Get more insights from My Articles» See me live in my Upcoming TalksEnterprise Integration PatternsThe de-facto language for designing asynchronous, distributed systems. Over 100,000 copies sold.The Software Architect Elevator\n       Rethink the role of architects as a connecting element across organizational layers. Acquire the technical, communication, and organizational skills to succeed in this new role.Cloud Strategy\n       Make your cloud migration a success by translating high-level goals into conscious decisions with well-understood trade-offs.Platform Strategy\n      Platforms can boost innovation through harmonization, but they aren't easy to build. Learn from over a decade of designing and rolling out IT platforms.© 2003, 2023  • Bobby Woolf • All rights reserved."
+    }
+  },
+  "block": {
+    "version": "1",
+    "dcrn": "Block::L1::AtRest",
+    "header": {
+      "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+      "block_id": "66349850",
+      "level": 1,
+      "timestamp": "1763987470",
+      "prev_id": "66349845",
+      "prev_proof": "MEUCIQCOlnaoaDTvhyVhvCVy/EDclINLGXXcr44lGKDh4T6RCQIgM+gvBAdbKxE6/kqZBTvwdZP4LXT2CssQ0/dsrnjJ9jg="
+    },
+    "transactions": [
+      {
+        "version": "2",
+        "dcrn": "Transaction::L1::Stripped",
+        "header": {
+          "txn_type": "url",
+          "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+          "txn_id": "cde016f2-fa8b-4197-8156-075be263b4dc",
+          "block_id": "66349850",
+          "timestamp": "1763987469",
+          "tag": "",
+          "invoker": ""
+        },
+        "proof": {
+          "full": "6LI6yCkrVyYyGXmU3AsP78P4XVfm0YNBq/J2J6Ly1YM=",
+          "stripped": "MEQCIBsz8HgMLp5GIb3lZMBnHgQExxozdbsD0F73TbMDMuJbAiBF7ui+gfkVg+PrKyT4acB32yFEVKRS45HaRRjaGix54A=="
+        }
+      }
+    ],
+    "proof": {
+      "scheme": "trust",
+      "proof": "MEQCIFBedxL0XPvWbc2RXSWTo4fHfwXGls6211W5a5Y0MSFAAiBecNEQzfhTTlS72nKmSFw2jEFjYbg0FvdeN6HjFmPlcQ=="
+    }
+  },
+  "verifications": {
+    "L2": [
+      {
+        "version": "1",
+        "dcrn": "Block::L2::AtRest",
+        "header": {
+          "dc_id": "2B52MWbENGzzPrAc4Ez6RtdbVEQt9rVpfr1zQHZKefU5X",
+          "current_ddss": "7144794",
+          "level": 2,
+          "block_id": "12936",
+          "timestamp": "1763987474",
+          "prev_proof": "MEQCIFaNT0KYq14J3yJ3Giokt/H9mVv4MHnxPP37IDjV7ZMpAiBCoC1TTFx0veXfkX/qpAs8eawRxavtmP97NCJDSszpPA=="
+        },
+        "validation": {
+          "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+          "block_id": "66349850",
+          "stripped_proof": "MEQCIFBedxL0XPvWbc2RXSWTo4fHfwXGls6211W5a5Y0MSFAAiBecNEQzfhTTlS72nKmSFw2jEFjYbg0FvdeN6HjFmPlcQ==",
+          "transactions": {
+            "cde016f2-fa8b-4197-8156-075be263b4dc": true
+          }
+        },
+        "proof": {
+          "scheme": "trust",
+          "proof": "MEUCIQD/5GQplLz1sNI3+mndnJAD9cspUEGFp2RNRrfLjvY4kgIgNgI+8/xa3BVy8wbo3KS4Rl99UeHK8Czwg3FKpckQyM8="
+        }
+      }
+    ],
+    "L3": [],
+    "L4": [],
+    "L5": []
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "summary": {
+    "appliedTime": 0,
+    "timestamp": "1763985849",
+    "transactionType": "url",
+    "transactionId": "a99079ed-6c9b-43dd-8ac1-c5055f158717",
+    "securedBy": {
+      "networks": [],
+      "value": null
+    },
+    "hashPower": {
+      "combined": {
+        "value": null,
+        "units": ""
+      },
+      "networks": []
+    },
+    "verifications": [
+      {
+        "L1": 1
+      },
+      {
+        "L2": 1
+      },
+      {
+        "L3": 0
+      },
+      {
+        "L4": 0
+      },
+      {
+        "L5": 0
+      }
+    ]
+  },
+  "transaction": {
+    "dcrn": "Transaction::L1::FullTransaction",
+    "proof": {
+      "full": "5gdAE0z8pt+Tq0iRfwC/t625DdMlUJNJOXsCG8rs6+Q=",
+      "stripped": "MEQCICJ45D7xuJ/rMM6BzuHuR/C7fDpbtFkK+eH9MTfqK1PgAiByWyX3dKnzl9unkz9gJdkppa//4HnJ/g7gV6UxSB+yZg=="
+    },
+    "header": {
+      "tag": "",
+      "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+      "txn_id": "a99079ed-6c9b-43dd-8ac1-c5055f158717",
+      "invoker": "",
+      "block_id": "66349526",
+      "txn_type": "url",
+      "timestamp": "1763985849"
+    },
+    "version": "2",
+    "payload": {
+      "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageExpiration.html",
+      "page": "\nMessaging PatternsHOME PATTERNS RAMBLINGS ARTICLES TALKS DOWNLOAD BOOKS CONTACTMessaging PatternsTable of ContentsPrefaceIntroductionSolving Integration Problems using PatternsIntegration StylesFile TransferShared DatabaseRemote Procedure InvocationMessagingMessaging SystemsMessage ChannelMessagePipes and FiltersMessage RouterMessage TranslatorMessage EndpointMessaging ChannelsPoint-to-Point ChannelPublish-Subscribe ChannelDatatype ChannelInvalid Message ChannelDead Letter ChannelGuaranteed DeliveryChannel AdapterMessaging BridgeMessage BusMessage ConstructionCommand MessageDocument MessageEvent MessageRequest-ReplyReturn AddressCorrelation IdentifierMessage SequenceMessage ExpirationFormat IndicatorInterlude: Simple MessagingJMS Request/Reply Example.NET Request/Reply ExampleJMS Publish/Subscribe ExampleMessage RoutingContent-Based RouterMessage FilterDynamic RouterRecipient ListSplitterAggregatorResequencerComposed Msg. ProcessorScatter-GatherRouting SlipProcess ManagerMessage BrokerMessage TransformationEnvelope WrapperContent EnricherContent FilterClaim CheckNormalizerCanonical Data ModelInterlude: Composed MessagingSynchronous (Web Services)Asynchronous (MSMQ)Asynchronous (TIBCO)Messaging EndpointsMessaging GatewayMessaging MapperTransactional ClientPolling ConsumerEvent-Driven ConsumerCompeting ConsumersMessage DispatcherSelective ConsumerDurable SubscriberIdempotent ReceiverService ActivatorSystem ManagementControl BusDetourWire TapMessage HistoryMessage StoreSmart ProxyTest MessageChannel PurgerInterlude: Systems Management ExampleInstrumenting Loan BrokerIntegration Patterns in PracticeCase Study: Bond Trading SystemConcluding RemarksEmerging StandardsAppendicesBibliographyRevision HistoryMessage ExpirationMessaging Patterns » Message Construction\nContents⇐ PrevNext ⇒\n\n\nMy application is using Messaging. If a Message’s data or request is not received by a certain time, it is useless and should be ignored.\nHow can a sender indicate when a message should be considered stale and thus shouldn’t be processed?\nSet the Message Expiration to specify a time limit how long the message is viable.Once the time for which a message is viable passes, and the message still has not been consumed, then the message will expire. The messaging system’s consumers will ignore an expired message; they treat the message as if it where never sent in the first place. Most messaging system implementations reroute expired messages to the Dead Letter Channel, while others simply discard expired messages; this may be configurable.\nA Message Expiration is like the expiration date on a carton of milk—after that date, you’re not supposed to drink the milk. If the expiration date passes while the milk is on the grocery store shelf, the grocer is supposed to pull the milk off the shelf and not sell it. If you end up with a carton on milk that expires, you’re supposed to pour it out. Likewise, when a message expires, the messaging system should no longer deliver it. If a receiver nevertheless receives a message but cannot process it before the expiration, the receiver should throw away the message.\n...\nRead the entire pattern in the book Enterprise Integration PatternsExample: Azure Service BusNEW\n    Azure Service Bus implements Message Expiration both at the entity and the message level. Messages expire at the earliest of the Message Expiration set in the message or the entity, e.g. the queue or topic. Expired messages are sent to a Dead Letter Channel if one is specified. Messages that are locked for delivery (see Transactional Client) won't expire as long as they are locked.\n\n  Example: Amazon EventBridgeNEW\n    Amazon EventBridge uses a built-in Message Expiration that can trigger on elapsed time or the number of failed delivery attempts, whichever comes first. The default values are 24 hours and 185 retries, but can be customized in the console or via the command-line by using the  RetryPolicy setting of the EventBridge target:\n\n    \n    \"RetryPolicy\": {\n    \"MaximumRetryAttempts\": integer,\n    \"MaximumEventAgeInSeconds\": integer\n  }\n  Asynchronous targets like SQS, SNS, or CloudWatch logs rarely trigger the Message Expiration because they can consume messages at the same rate as they arrive on the event bus. However, Message Expiration is an important setting when using rate-limited targets like API Destinations (HTTP calls). \n\n  Example: Google Cloud PubSubNEW\n    Publish-Subscribe Channels generally have longer Message Expiration as a new subscriber might be interested in messages that have already been consumed by existing subscribers. Google Cloud PubSub includes a message_retention_duration setting for both topics and subscriptions (see Publish-Subscribe Channel for an explanation of topics and subscriptions) that allows subscriptions to  replay messages that predate the subscription, allowing subscriptions to act as Durable Subscribers. The maximum setting is a generous 31 days, but you pay for storage.\n\n  Related patterns: Dead Letter Channel, Durable Subscriber, Guaranteed Delivery, Invalid Message Channel, Message, Messaging, Publish-Subscribe Channel, Request-Reply, Transactional Client\n  Integration Pattern Language\n  \n    Message Construct.\n    Message\n    Command Message\n    Document Message\n    Event Message\n    Request-Reply\n    Return Address\n    Correlation Identifier\n    Message Sequence\n    Message Expiration\n    Format Indicator\n\n    Message Routing\n    Pipes-and-Filters\n    Message Router\n    Content-based Router\n    Message Filter\n    Dynamic Router\n    Recipient List\n    Splitter\n\n    Aggregator\n    Resequencer\n    Composed Msg. Processor\n    Scatter-Gather\n    Routing Slip\n    Process Manager\n    Message Broker\n\n    MessageTransformation\n    Message Translator\n    Envelope Wrapper\n    Content Enricher\n    Content Filter\n    Claim Check\n    Normalizer\n    Canonical Data Model\n\n    Messaging Endpoints\n    Message Endpoint\n    Messaging Gateway\n    Messaging Mapper\n    Transactional Client\n    Polling Consumer\n    Event-driven Consumer\n\n    Competing Consumers\n    Message Dispatcher\n    Selective Consumer\n    Durable Subscriber\n    Idempotent Receiver\n    Service Activator\n\n    Messaging Channels\n    Message Channel\n    Point-to-Point Channel\n    Publish-Subscr. Channel\n    Datatype Channel\n    Invalid Message Channel\n    Dead Letter Channel\n    Guaranteed Delivery\n    Channel Adapter\n    Messaging Bridge\n    Message Bus\n\n    Systems Mgmt.\n    Control Bus\n    Detour\n    Wire Tap\n    Message History\n    Message Store\n    Smart Proxy\n    Test Message\n    Channel Purger\n\n    \n  \n» Read the latest in My Blog» Get more insights from My Articles» See me live in my Upcoming TalksYou can reuse the following elements under the Creative Commons Attribution license: pattern icon, pattern name, problem and solution statements (in bold), and the sketch. Other portions are protected by copyright.Enterprise Integration PatternsThe de-facto language for designing asynchronous, distributed systems. Over 100,000 copies sold.The Software Architect Elevator\n       Rethink the role of architects as a connecting element across organizational layers. Acquire the technical, communication, and organizational skills to succeed in this new role.Cloud Strategy\n       Make your cloud migration a success by translating high-level goals into conscious decisions with well-understood trade-offs.Platform Strategy\n      Platforms can boost innovation through harmonization, but they aren't easy to build. Learn from over a decade of designing and rolling out IT platforms.© 2003, 2023  • Bobby Woolf • All rights reserved."
+    }
+  },
+  "block": {
+    "version": "1",
+    "dcrn": "Block::L1::AtRest",
+    "header": {
+      "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+      "block_id": "66349526",
+      "level": 1,
+      "timestamp": "1763985850",
+      "prev_id": "66349518",
+      "prev_proof": "MEUCIQCiwFhGH23tXHcn5HZ2NKuQJVuiKqpu32LcdNK6+DcDrAIgQKlyuNTkqi2ja5wfU61R0Jlx50TSoJUz/FEb1sKt1to="
+    },
+    "transactions": [
+      {
+        "version": "2",
+        "dcrn": "Transaction::L1::Stripped",
+        "header": {
+          "txn_type": "url",
+          "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+          "txn_id": "a99079ed-6c9b-43dd-8ac1-c5055f158717",
+          "block_id": "66349526",
+          "timestamp": "1763985849",
+          "tag": "",
+          "invoker": ""
+        },
+        "proof": {
+          "full": "5gdAE0z8pt+Tq0iRfwC/t625DdMlUJNJOXsCG8rs6+Q=",
+          "stripped": "MEQCICJ45D7xuJ/rMM6BzuHuR/C7fDpbtFkK+eH9MTfqK1PgAiByWyX3dKnzl9unkz9gJdkppa//4HnJ/g7gV6UxSB+yZg=="
+        }
+      }
+    ],
+    "proof": {
+      "scheme": "trust",
+      "proof": "MEUCIQDmr9yBD3RDkRO0EonkV/GUSXypJB+YLmCn42d76sO64wIgPBNjh4aDTr6K0eRabtisg7NTdjbyLJ8lDydv162/tTY="
+    }
+  },
+  "verifications": {
+    "L2": [
+      {
+        "version": "1",
+        "dcrn": "Block::L2::AtRest",
+        "header": {
+          "dc_id": "24mcmXyYC96JBoLhTi1aX79mqsqL2omeQd9BGTBkHFehj",
+          "current_ddss": "0",
+          "level": 2,
+          "block_id": "13766",
+          "timestamp": "1763985854",
+          "prev_proof": "MEUCIQCcrIpouYd7mi8z4UXIK7WwfJrbQmW/IqnwCJYTtjNKVQIgNhlSvnsR8xJjlmLtMMMBR8QBc3/AOLn7Cw3B+/NWxMk="
+        },
+        "validation": {
+          "dc_id": "oxmBReW3yHuaP1Tx2CpBbJo1UELHwVayBMqBL5c7upbu",
+          "block_id": "66349526",
+          "stripped_proof": "MEUCIQDmr9yBD3RDkRO0EonkV/GUSXypJB+YLmCn42d76sO64wIgPBNjh4aDTr6K0eRabtisg7NTdjbyLJ8lDydv162/tTY=",
+          "transactions": {
+            "a99079ed-6c9b-43dd-8ac1-c5055f158717": true
+          }
+        },
+        "proof": {
+          "scheme": "trust",
+          "proof": "MEQCICTUqBc+ougcfXflGfj1AviSCiAiyPPXRLnz2SxwLPDyAiArl+vv3SH+jWnPGmnltLIpex4Oeqbzgxx+diwms2YJIA=="
+        }
+      }
+    ],
+    "L3": [],
+    "L4": [],
+    "L5": []
+  }
+}
